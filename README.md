@@ -2,7 +2,10 @@
 
 Altium Designer projects for the two AHPR Lotus electrical boards. Open the `.PrjPcb` inside a board's folder to load that project.
 
-<p align="center"><img src="images/power_board_3d.gif" width="760" alt="Power Management and Controls Board in Altium 3D: top, tilted views and bottom"></p>
+<p align="center">
+  <img src="images/power_board_3d.gif" width="55%" alt="Power Management and Controls Board in Altium 3D: top, tilted views and bottom">
+  <img src="images/sensor_board_3d.gif" width="42%" alt="Sensor Board in Altium 3D: top and tilted views">
+</p>
 
 | Board | Size | Folder |
 | --- | --- | --- |
