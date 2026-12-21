@@ -64,7 +64,7 @@ The firmware lives in [SunDevilRocketry/leviathan](https://github.com/SunDevilRo
 
 ### Decisions
 
-1. **Feed the watchdog.** U6 expects one falling edge on `HEARTBEAT` every 1.15 s. The window is 0.8 s to 1.6 s: an edge that comes later or earlier pulls `SAFE_OK` low for 200 ms and the actuators lose power. The heartbeat must come from the same loop that does the real work, so a hung loop stops it.
+1. **Feed the watchdog.** U6 expects one falling edge on `HEARTBEAT` every 1.15 s. The window is 0.8 s to 1.6 s: an edge that comes later or earlier pulls `SAFE_OK` low for 200 ms and the actuators lose power. The heartbeat must come from the same loop that does the real work, so a hung loop stops it. A frozen Pi cannot stop its own motors. The watchdog does it instead, so a software crash costs the payload a few seconds, not its battery or its mechanism.
 2. **Program the battery alert at every boot.** U3 powers up with its alert off. Until the firmware writes the limit, only the hardware cutoff protects the pack. The limit is 7.0 V (3.5 V per cell), above the 6.74 V at which U4 turns the 5 V buck, and the Pi, off.
 3. **Treat the alert as the last warning.** Below 6.74 V the Pi loses power with no further notice. When the battery reads under the alert limit the firmware should close its log files and stop starting new actuator moves.
 4. **Arm on purpose, and check that it took.** A rising edge on `MOTOR_ARM` turns the actuator rail on only while `SAFE_OK` is high. The Pi cannot read `SAFE_OK` directly, so after arming it reads `MOTOR_SAFE_EN_STAT`. If that is still low, a fault is holding the rail off: battery over or under voltage, the 5 V rail out of range, the 3.3 V supervisor, or the watchdog.
