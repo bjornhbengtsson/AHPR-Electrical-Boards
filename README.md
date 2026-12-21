@@ -79,7 +79,9 @@ What the electrical system shall do.
 
 Raspberry Pi 3 A+ HAT that takes the battery input and protects it, regulates 5 V and 3.3 V, powers the actuators, drives the Dynamixel bus and handles safety control. It supplies 3.3 V and the I2C bus to the sensor board through J15.
 
-Rev 3 is the Rev 2 board moved from 2 layers to 4 layers. The schematic, parts, placement, outline and silkscreen are unchanged. The 2-layer Rev 2 design, as published in the [Rev 2 (PDR) release](https://github.com/bjornhbengtsson/AHPR-Electrical-Boards/releases/tag/v2.0-pdr), stays in [`AHPR_Power_Management_and_Controls_Board/`](AHPR_Power_Management_and_Controls_Board). Rev 3 has not been ordered or built yet.
+Rev 3 is the Rev 2 board moved from 2 layers to 4 layers. The placement, outline and silkscreen are unchanged. The circuit is the same except for a higher undervoltage cutoff (R5, R53), a different Q1 part and replacement part numbers for some capacitors; the [Rev 3 README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) lists them. The 2-layer Rev 2 design, as published in the [Rev 2 (PDR) release](https://github.com/bjornhbengtsson/AHPR-Electrical-Boards/releases/tag/v2.0-pdr), stays in [`AHPR_Power_Management_and_Controls_Board/`](AHPR_Power_Management_and_Controls_Board). Rev 3 has not been ordered or built yet.
+
+The firmware that runs on the Pi is in [SunDevilRocketry/leviathan](https://github.com/SunDevilRocketry/leviathan) (private to the team). What this board requires of it, with the Pi pin table and reference code, is in [What the firmware has to do for this board](AHPR_Power_Management_and_Controls_Board_Rev3/README.md#what-the-firmware-has-to-do-for-this-board).
 
 ### Schematic
 

@@ -105,7 +105,7 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 
 ## What the firmware has to do for this board
 
-The firmware lives in `SunDevilRocketry/leviathan` (Python, on the Pi). This section records the decisions the board makes for it, so they stay with the hardware. Signal names are the net names on the schematic.
+The firmware lives in [SunDevilRocketry/leviathan](https://github.com/SunDevilRocketry/leviathan) (Python, on the Pi; the repository is private to the team). This section records the decisions the board makes for it, so they stay with the hardware. Signal names are the net names on the schematic.
 
 ### Pi pins
 
