@@ -75,7 +75,7 @@ The firmware lives in [SunDevilRocketry/leviathan](https://github.com/SunDevilRo
 9. **Turn the rangefinder on after boot.** `RF_POWER_EN` stays low through boot and the pad wait, so the laser draws nothing until the firmware raises it. Left on, the rangefinder would drain the battery through a pad wait that can last 3 hours.
 10. **Scale the current reading for the 10 mΩ shunt.** With R2 = 10 mΩ the INA226 calibration value 2048 gives 0.25 mA per count of current and 6.25 mW per count of power, up to 8.19 A. With the wrong value every current and power reading is off by a fixed factor, so the battery log would be wrong.
 
-The Pi must never be powered from its own micro-USB port while it sits on this board: both supplies would drive the same 5 V rail.
+The Pi must never be powered from its own micro-USB port while it sits on this board: both supplies would drive the same 5 V rail. That port carries power only, so nothing used for programming needs it: Wi-Fi, the SD card, HDMI and the Pi's USB port all work with the Pi on the board. For bench work, power the board through J1 from the battery or a current-limited bench supply set between 7.2 V and 8.4 V. The 5 V rail turns on above 7.18 V, and the actuators will not arm above about 8.8 V.
 
 ### Reference code
 
