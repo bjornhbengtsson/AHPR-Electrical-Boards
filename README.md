@@ -1,6 +1,6 @@
 # AHPR Electrical Boards for NASA Launch Competition. Designed by Bjorn Bengtsson.
 
-Altium Designer projects for the two AHPR Lotus electrical boards. Open the `.PrjPcb` inside a board's folder to load that project. Altium's `History`, `__Previews`, `Project Logs` and `Project Outputs` folders are not tracked.
+Altium Designer projects for the two AHPR Lotus electrical boards. Open the `.PrjPcb` inside a board's folder to load that project.
 
 <p align="center">
   <img src="images/power_board_3d.gif" width="55%" alt="Power Management and Controls Board in Altium 3D: top, tilted views and bottom">
@@ -9,8 +9,8 @@ Altium Designer projects for the two AHPR Lotus electrical boards. Open the `.Pr
 
 | Board | Size | Folder |
 | --- | --- | --- |
-| [Power Management and Controls Board (Rev 3)](#power-management-and-controls-board-rev-3) | 65 x 56 mm, 4 layers | [`AHPR_Power_Management_and_Controls_Board_Rev3/`](AHPR_Power_Management_and_Controls_Board_Rev3) |
-| [Sensor Board (Rev 2)](#sensor-board-rev-2) | 50 x 50 mm, 2 layers | [`AHPR_Sensor_Board/`](AHPR_Sensor_Board) |
+| [Power Management and Controls Board](#power-management-and-controls-board-rev-3) | 65 x 56 mm, 4 layers | [`AHPR_Power_Management_and_Controls_Board_Rev3/`](AHPR_Power_Management_and_Controls_Board_Rev3) |
+| [Sensor Board](#sensor-board-rev-2) | 50 x 50 mm, 2 layers | [`AHPR_Sensor_Board/`](AHPR_Sensor_Board) |
 
 ## System Overview
 
@@ -42,7 +42,7 @@ The firmware that runs on the Pi is in [SunDevilRocketry/leviathan](https://gith
 
 ### Stackup
 
-JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, ENIG finish. The stackup is at no extra charge.
+JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, at no extra charge.
 
 | Layer | Use | Copper | Dielectric below |
 | --- | --- | --- | --- |
@@ -91,11 +91,11 @@ Layer 4, bottom, seen through the board from the top side: ground pour and botto
 
 Full 3D model: [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR_Power_Management_and_Controls_Board_Rev3.step) (board with all component models, exported from Altium).
 
-| Feature | Details |
+| Side | Dimensions |
 | --- | --- |
 | Outline | 65 x 56 mm, 3 mm corner radius (Raspberry Pi HAT size) |
 | Board thickness | 1.6 mm, 4 copper layers |
-| Mounting holes | 4 x M2.5 (H1-H4), plated and connected to ground, centres 3.5 mm in from each edge, 58 x 49 mm apart to match the Pi |
+| Mounting holes | 4 x M2.5 (H1-H4), centres 3.5 mm in from each edge, 58 x 49 mm apart to match the Pi |
 | Top side | All components except J2. Tallest parts are the XT60 battery connector (J1), the buck module (U1) and the electrolytic capacitors |
 | Bottom side | J2, the 2x20 female socket that plugs onto the Pi header |
 | Top edge | J2 Pi header row, spanning between H3 and H4 |
@@ -121,7 +121,7 @@ Full 3D model: [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power
 | [Connector and GPIO map (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Connector%20%26%20GPIO%20Map.pdf) | Connector pinouts and Pi GPIO assignments |
 | [`Libraries/`](AHPR_Power_Management_and_Controls_Board_Rev3/Libraries) | Schematic symbols, footprints and 3D models |
 | [Board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) | Stackup, changes from Rev 2, checks and open items |
-| [`Archive/AHPR_Power_Management_and_Controls_Board/`](Archive/AHPR_Power_Management_and_Controls_Board) | Rev 2, the superseded 2-layer version, kept for reference |
+| [`Archive/`](Archive/AHPR_Power_Management_and_Controls_Board) | Rev 2, the superseded 2-layer version, kept for reference |
 
 ## Sensor Board (Rev 2)
 
@@ -155,7 +155,7 @@ Bottom layer, showing the ground pour, tented ground vias and the bottom-side I2
 
 Full 3D model: [`AHPR_Sensor_Board.step`](AHPR_Sensor_Board/AHPR_Sensor_Board.step) (board with all component models, exported from Altium).
 
-| Feature | Details |
+| Side | Dimensions |
 | --- | --- |
 | Outline | 50 x 50 mm, square corners |
 | Board thickness | 1.6 mm, 2 copper layers |

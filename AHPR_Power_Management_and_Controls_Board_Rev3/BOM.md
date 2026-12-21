@@ -1,6 +1,6 @@
 # Power Management and Controls Board (Rev 3) – Bill of Materials
 
-Parts for one board, read from the five schematic sheets and [`AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc`](AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc) in Altium. The schematic and the board list the same 89 components. Rev 3 differs from Rev 2 in R5 and R53, which changed value to raise the undervoltage cutoff, in Q1, now Vishay SI7625DN-T1-GE3, and in three ceramic capacitor lines whose Rev 2 part numbers are being discontinued; the bare board changed from 2 to 4 layers. Every line was checked against the text on the schematic sheets and against the datasheet or product page from the manufacturer, or a distributor page where that would not load. Part numbers link to a Mouser search. A spreadsheet copy for ordering is in [`BOM.csv`](BOM.csv).
+Parts for one board, read from the five schematic sheets and [`AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc`](AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc) in Altium. The schematic and the board list the same 89 components. Rev 3 differs from Rev 2 in R5 and R53, which changed value to raise the undervoltage cutoff, and in three ceramic capacitor lines whose Rev 2 part numbers are being discontinued; the bare board changed from 2 to 4 layers. Every line was checked against the text on the schematic sheets and against the datasheet or product page from the manufacturer, or a distributor page where that would not load. Part numbers link to a Mouser search. A spreadsheet copy for ordering is in [`BOM.csv`](BOM.csv).
 
 **Per board:** 84 placed parts, 45 part numbers, plus C29 left unfitted. J2 sits on the bottom side; every other part is on the top side.
 
@@ -65,7 +65,7 @@ Parts for one board, read from the five schematic sheets and [`AHPR_Power_Manage
 
 | Qty | Designators | What | Notes |
 | --- | --- | --- | --- |
-| 4 | H1, H2, H3, H4 | M2.5 plated mounting holes | On the Pi 58 x 49 mm pattern. Connected to ground. |
+| 4 | H1, H2, H3, H4 | M2.5 plated mounting holes | On the Pi 58 x 49 mm pattern. |
 
 ## Part numbers settled against the datasheets
 
@@ -106,7 +106,6 @@ Checked on the manufacturer and distributor pages on 2026-12-21.
 | J8 | Pitch servo |
 | J12, J13, J14 | J12 from the U2D2 adapter, J13 and J14 to the XL330 motors |
 | J15, J17 | J15 sensor board, J17 rangefinder |
-| Q1 | Reverse-polarity protection |
 | R1, R6, R8, R35, R40, R57 | R1 Q1 gate pulldown / R6 and R8 divider lower legs / R35 SAFE_OK pull-up / R40 status series / R57 fault pull-up |
 | R2 | Battery current shunt for U3 |
 | R5 | Undervoltage divider; was 150 kΩ. With R53 it sets the buck to turn off at 6.74 V and on at 7.18 V |
@@ -115,9 +114,7 @@ Checked on the manufacturer and distributor pages on 2026-12-21.
 | R10 | D3 current limit |
 | R33, R34 | U6 window select |
 | R36, R54, R56, R62 | Pulldowns |
-| R41 | D5 current limit |
 | R45 | Servo PWM series resistor |
-| R52 | U4 OUTA pull-up |
 | R53 | U4 hysteresis; was 2.2 MΩ |
 | R55 | U12 current limit set |
 | R58, R59 | Rangefinder UART series resistors |

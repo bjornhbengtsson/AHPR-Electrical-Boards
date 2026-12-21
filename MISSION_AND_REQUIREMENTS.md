@@ -36,9 +36,9 @@ Fixed limits the design had to work within.
 | C-1 | Rocket diameter: 4.1 in (104 mm); the payload rides inside the coupler between the body tubes | Rocket airframe (PDR) | Boards had to be kept small to fit inside the coupler alongside the leg and sensor-package mechanisms |
 | C-2 | Low budget: about $400 for the payload avionics | Team funding | Boards had to be easy and cheap to manufacture: standard JLCPCB specs and stackups (4 layers on the power board, 2 on the sensor board), common stocked parts, hand assembly in the club lab |
 | C-3 | Controller is a Raspberry Pi 3 A+ | Team decision | Power board is a 65 x 56 mm HAT on M2.5 x 16 mm standoffs |
-| C-4 | Power from one 2S 3000 mAh LiPo with an XT60 connector | Team decision | All rails derived from the 2S pack (8.4 V full; the 5 V rail shuts off below 6.74 V) |
+| C-4 | Power from one 2S 3000 mAh LiPo with an XT60 connector | Team decision | All rails derived from 6.0–8.4 V input |
 | C-5 | Boards must be assembled by hand in the club lab (no reflow oven or pick-and-place) | Team resources | 0603 minimum passives, leaded ICs where available, stencil + hotplate only for LGA/WSON/VSON parts |
-| C-6 | 1.6 mm FR-4 on the fab's standard stackups; the only paid option is the ENIG finish | Fab cost | Power board: JLCPCB's free 4-layer stackup with two inner ground layers, 0.3 mm minimum hole. Sensor board: 2 layers with ground pours on both sides and stitching vias |
+| C-6 | 1.6 mm FR-4 on the fab's standard stackups, with no paid options | Fab cost | Power board: JLCPCB's free 4-layer stackup with two inner ground layers, 0.3 mm minimum hole. Sensor board: 2 layers with ground pours on both sides and stitching vias |
 | C-7 | Launch day: Saturday, April 10, 2027, Huntsville, AL. April normals 11–24 °C, records −4 to 35 °C; payload bay operating range 0–50 °C | NASA SL; NWS Huntsville normals and extremes | Battery reserve checked down to the −4 °C record low; pack kept warm and foam-wrapped until launch |
 
 ## Requirements
