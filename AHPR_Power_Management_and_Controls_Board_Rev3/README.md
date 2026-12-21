@@ -2,7 +2,7 @@
 
 Raspberry Pi 3 A+ HAT that handles battery input and protection, 5 V / 3.3 V regulation, actuator power, the Dynamixel bus and safety control for AHPR Lotus. Designed in Altium Designer 26.
 
-Rev 3 is the Rev 2 board moved from 2 layers to 4 layers. The placement, outline and silkscreen are unchanged from Rev 2; the circuit changes are listed under [Changes after the datasheet check](#changes-after-the-datasheet-check). Rev 2 is kept in [`Archive/`](../Archive/AHPR_Power_Management_and_Controls_Board).
+Rev 3 is the Rev 2 board moved from 2 layers to 4 layers. Part placement, outline and silkscreen are unchanged from Rev 2; the C1 land pattern and the circuit changes are listed under [Changes after the datasheet check](#changes-after-the-datasheet-check). Rev 2 is kept in [`Archive/`](../Archive/AHPR_Power_Management_and_Controls_Board).
 
 ## Opening the project
 
@@ -88,7 +88,7 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 
 | Designators | Was | Now |
 | --- | --- | --- |
-| C3, C27 to C30, C41, C42, C44 | `GRM188R71H104KA93D`, 100 nF 50 V | `GRM188R72A104KA35D`, 100 nF 100 V |
+| C3, C27, C28, C30, C41, C42, C44 (and the unplaced C29) | `GRM188R71H104KA93D`, 100 nF 50 V | `GRM188R72A104KA35D`, 100 nF 100 V |
 | C4, C5 | `GRM188R71E104KA01D`, 100 nF 25 V | `GRM188R72A104KA35D`, 100 nF 100 V |
 | C11, C12, C38, C45, C46 | `GRM188R71A105KA61D`, 1 µF 10 V | `GRT188R71C105KE13D`, 1 µF 16 V |
 | C8, C9 | `GRM32ER71A226KE20L`, 22 µF 10 V | `GRM32ER71E226KE15L`, 22 µF 25 V (already on C6, C7) |
@@ -253,18 +253,20 @@ Three things this code does not settle and a bench test should:
 | `AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc` | Routed 4-layer board |
 | `AHPR_Power_Management_and_Controls_Board_Rev3.step` | 3D model |
 | `*.SchDoc` | Schematic. Same circuit as Rev 2 except R5, R53 and the Q1 part; part numbers updated for R41, R52 and the ceramic capacitors above |
-| Sheet JPGs | Pictures of the five schematic sheets |
+| `(Sheet 01) ... .jpg` to `(Sheet 05) ... .jpg` | Pictures of the five schematic sheets |
+| `AHPR_Power_Management_and_Controls_Board_Rev3.PrjPcb` | Altium project |
+| [`Libraries/`](Libraries) | Schematic symbols, footprints and 3D models |
+| [`images/`](images) | Copper layer pictures rendered from the Gerbers |
 | [`BOM.md`](BOM.md) | Rev 3 bill of materials with part links |
 | [`BOM.csv`](BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
-| `AHPR Lotus Power Management PCB - Rev 2 BOM & Board Definition.pdf` | Rev 2 parts list with the design notes; its board definition pages describe the 2-layer board |
-| `Project Outputs for .../` | Gerbers (`.GTL`, `.G1`, `.G2`, `.GBL`, ...), NC drill and `AHPR_Power_Board_Rev3_Gerbers.zip`. Not tracked by git. |
+| Gerbers and NC drill | Not in the repository. `AHPR_Power_Board_Rev3_Gerbers.zip` is attached to the [Rev 3 release](https://github.com/bjornhbengtsson/AHPR-Electrical-Boards/releases/tag/v3.0-cdr) |
 
-## Not yet done
+## Status and known limits
 
 - 14 signal vias have no room for a ground via within 2 mm. They still have both ground planes around them.
 - The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
 - The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
-- The U3 actuator undervoltage alert is 7.0 V (3.5 V per cell), 0.26 V above the 6.74 V hardware cutoff. It was 6.4 V. The firmware is not written yet; the section above says what it has to do, and its reference code has not been run on hardware.
-- The STEP model was not regenerated after the C1 and R5/R53 changes. It is unaffected: no part moved.
+- The firmware reference code above has not been run on hardware.
+- The STEP model predates the last pad and part-number changes. No part body moved or changed.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.

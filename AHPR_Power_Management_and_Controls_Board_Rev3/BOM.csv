@@ -45,5 +45,5 @@ Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Nu
 44,1,U7,SN74LVC1G74,D-type flip-flop,VSSOP-8,Texas Instruments,SN74LVC1G74DCUR,Yes,Fault latch
 45,1,U12,TPS259530,"eFuse, 2.7-18 V in, 5.7 V output clamp, current limit adjustable 0.5-4 A, latch-off","WSON-8, 2 x 2 mm",Texas Instruments,TPS259530DSGR,Yes,Actuator rail switch
 46,1,C29,Not fitted,0603 capacitor footprint,0603,-,-,No (DNP),U6 watchdog timing capacitor position (CWD pin); left open
-47,4,"H1, H2, H3, H4",M2.5 hole,"Plated mounting hole, part of the PCB",-,-,-,No part,On the Pi 58 x 49 mm pattern
+47,4,"H1, H2, H3, H4",M2.5 hole,"Plated mounting hole, part of the PCB",-,-,-,No part,On the Pi 58 x 49 mm pattern. Connected to ground
 48,1,PCB,AHPR Power Board Rev 3,"Bare board, 65 x 56 mm, 4 layers, 1.6 mm FR-4",-,-,-,Yes,Fab from AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc; stackup JLC04161H-7628
