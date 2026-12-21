@@ -206,7 +206,6 @@ Three things this code does not settle and a bench test should:
 - The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
 - The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
 - The U3 actuator undervoltage alert is 7.0 V (3.5 V per cell), 0.26 V above the 6.74 V hardware cutoff. The firmware is not written yet; the section above says what it has to do, and its reference code has not been run on hardware.
-- The STEP model was not regenerated after the last pad and part-number changes. It is unaffected: no part moved.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.
 
