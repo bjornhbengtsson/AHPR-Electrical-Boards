@@ -38,10 +38,29 @@ The images are rendered from the Gerber files.
 - Two inner layers added, each with a ground polygon on the same outline as the top and bottom pours.
 - Vias, and the thermal pads of U6 and U12, connect to the ground polygons directly instead of through thermal-relief spokes (rule `PolygonConnect_ViasDirect`).
 - The six 0.2 mm thermal-pad holes under U6 and U12 are now 0.3 mm, and the minimum hole size rule is 0.3 mm. JLCPCB charges extra for smaller holes on 4-layer boards.
-- VBAT_RAW neck between F1 and Q1 widened from 1.35 mm to 2.25 mm. The ground via and stub that fed U3 pin 2 were replaced by a short link to U3 pin 1.
+- VBAT_RAW pour between F1 and Q1 widened from 1.35 mm to 2.25 mm. The ground via and stub that fed U3 pin 2 were replaced by a short link to U3 pin 1. The pour still meets fuse pad F1-2 over 1.3 mm; an I2C_SDA track beside the pad blocks more.
 - +5V_ACT feed into FB1 widened from 0.75 mm to about 1.05 mm. C40 and R45 limit it; going wider needs a part moved.
 - Ground vias of U2 pin 2 and U13 pin 2 moved off the pad edge. The +5V track next to U13 was straightened to make room.
-- 24 ground stitching vias added: 12 next to signal vias that had no ground via within 2 mm, 1 at C40, 11 along the board edge. The board has 144 vias, 84 of them ground.
+- 24 ground stitching vias added: 12 next to signal vias that had no ground via within 2 mm, 1 at C40, 11 along the board edge.
+
+## Routing pass on the 4-layer board
+
+The routing was audited against the two new ground planes. Result: nothing is routed on L2 or L3, and no signal was moved.
+
+- Every top trace returns in L2 and every bottom trace in L3, so a trace on either inner layer would cut a slot under the outer-layer traces that cross it. No signal on the board is fast enough or short enough of room to need that.
+- Inner copper is 0.5 oz. Carrying the 3.6 A actuator rail there would need a 6 to 9 mm wide strip, against under 2 mm on an outer layer.
+- The slow-signal detours (SERVO_PWM, RF_TX, ACT_FAULT_n, PI_RXD) were left alone: over a solid plane 0.21 mm away, a shorter path gains nothing.
+
+What was changed instead:
+
+- Ground through-hole pins (battery negative J1-2, the servo connector grounds, the eight Pi header grounds, mounting holes) now connect to both inner planes through four spokes each. Before, they reached the planes only through spokes on the outer layers.
+- The all-layer keep-outs between the pads of 31 parts were removed. They cut 66 mm2 of holes in L2, L3 and the bottom pour, including under the buck capacitors C6 to C9. Each part keeps its top-layer keep-out.
+- The +5 V feed to the Pi has a second path on the bottom layer: a 2.5 mm track, 35 mm long, from the buck output pour at (44, 24) to the header feed at (19.6, 48), with five vias at one end and four at the other. The top path alone was 27.5 mOhm, 69 mV at 2.5 A. With the bottom track the estimate is about 13 mOhm, 33 mV. The C2 ground via was moved 2.3 mm to clear it.
+- +5 V joint feeding the eFuse U12 widened from 0.72 mm to 1.41 mm (measured on the Gerbers). The last 1.3 mm into pins 3 and 4 is 0.92 mm, set by the pin width.
+- +5V_ACT stubs into J13-2 and J14-2 widened from 1.0 mm to 1.3 mm.
+- 14 more ground vias: four in the top ground island at J1-2, two each at J13-1 and J14-1, and six in top ground pieces that had a single via.
+
+The board has 167 vias, 98 of them ground.
 
 ## Board summary
 
@@ -54,7 +73,8 @@ The images are rendered from the Gerber files.
 ## Checks
 
 - Altium batch design rule check: 0 violations.
-- Drill report: 210 holes, smallest 0.3 mm.
+- Drill report: 233 holes, smallest 0.3 mm.
+- Ground through-hole pads checked on the Gerbers: all connect on all four layers.
 
 ## Files
 
@@ -69,6 +89,8 @@ The images are rendered from the Gerber files.
 ## Not yet done
 
 - 14 signal vias have no room for a ground via within 2 mm. They still have both ground planes around them.
-- The inner ground layers have the same cutouts as the Rev 2 bottom pour: the antenna keep-out at the left edge and small rectangles under some parts.
+- The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
+- The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
+- The STEP model was exported before the routing pass. Parts and outline are the same; only vias and copper changed.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.

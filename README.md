@@ -104,7 +104,7 @@ JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, at no extra charge.
 | L3 | Solid ground | 0.5 oz (0.0152 mm) | 0.2104 mm 7628 prepreg |
 | L4 Bottom | Signals, ground pour, J2 | 1 oz (0.035 mm) | |
 
-Every top and bottom trace has a ground plane 0.21 mm away. Other changes from Rev 2: wider battery and actuator power necks, 0.3 mm minimum hole, and 24 more ground stitching vias. The full list is in the [board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md).
+Every top and bottom trace has a ground plane 0.21 mm away. Nothing is routed on the two inner layers: a trace there would cut a slot in the plane under the outer-layer traces, and no signal on this board needs it. Other changes from Rev 2: wider battery and actuator power necks, a second +5 V path to the Pi on the bottom layer, ground pins tied to both planes, 0.3 mm minimum hole, and 38 more ground vias. The full list is in the [board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md).
 
 ### 2D layout
 
