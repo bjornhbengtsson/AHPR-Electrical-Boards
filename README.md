@@ -9,7 +9,7 @@ Altium Designer projects for the two AHPR Lotus electrical boards. Open the `.Pr
 
 | Board | Size | Folder |
 | --- | --- | --- |
-| [Power Management and Controls Board](#power-management-and-controls-board-rev-2) | 65 x 56 mm, 2 layers | [`AHPR_Power_Management_and_Controls_Board/`](AHPR_Power_Management_and_Controls_Board) |
+| [Power Management and Controls Board](#power-management-and-controls-board-rev-3) | 65 x 56 mm, 4 layers | [`AHPR_Power_Management_and_Controls_Board_Rev3/`](AHPR_Power_Management_and_Controls_Board_Rev3) |
 | [Sensor Board](#sensor-board-rev-2) | 50 x 50 mm, 2 layers | [`AHPR_Sensor_Board/`](AHPR_Sensor_Board) |
 
 ## Mission
@@ -50,11 +50,11 @@ Fixed limits the design had to work within.
 | ID | Constraint | Source | Design impact |
 | --- | --- | --- | --- |
 | C-1 | Rocket diameter: 4.1 in (104 mm); the payload rides inside the coupler between the body tubes | Rocket airframe (PDR) | Boards had to be kept small to fit inside the coupler alongside the leg and sensor-package mechanisms |
-| C-2 | Low budget: about $400 for the payload avionics | Team funding | Boards had to be easy and cheap to manufacture: 2 layers, standard JLCPCB specs, common stocked parts, hand assembly in the club lab |
+| C-2 | Low budget: about $400 for the payload avionics | Team funding | Boards had to be easy and cheap to manufacture: standard JLCPCB specs and stackups (4 layers on the power board, 2 on the sensor board), common stocked parts, hand assembly in the club lab |
 | C-3 | Controller is a Raspberry Pi 3 A+ | Team decision | Power board is a 65 x 56 mm HAT on M2.5 x 16 mm standoffs |
 | C-4 | Power from one 2S 3000 mAh LiPo with an XT60 connector | Team decision | All rails derived from 6.0–8.4 V input |
 | C-5 | Boards must be assembled by hand in the club lab (no reflow oven or pick-and-place) | Team resources | 0603 minimum passives, leaded ICs where available, stencil + hotplate only for LGA/WSON/VSON parts |
-| C-6 | 2-layer FR-4, 1.6 mm | Fab cost | Ground pours on both layers, stitching vias |
+| C-6 | 1.6 mm FR-4 on the fab's standard stackups, with no paid options | Fab cost | Power board: JLCPCB's free 4-layer stackup with two inner ground layers, 0.3 mm minimum hole. Sensor board: 2 layers with ground pours on both sides and stitching vias |
 | C-7 | Launch day: Saturday, April 10, 2027, Huntsville, AL. April normals 11–24 °C, records −4 to 35 °C; payload bay operating range 0–50 °C | NASA SL; NWS Huntsville normals and extremes | Battery reserve checked down to the −4 °C record low; pack kept warm and foam-wrapped until launch |
 
 ## Requirements
@@ -75,9 +75,11 @@ What the electrical system shall do.
 | R-10 | The system shall detect launch and landing on its own | BMI270 accelerometer and BMP390 barometer on the sensor board |
 | R-11 | The system shall save a time-stamped image of the target with its range and GPS position | Pi camera (CSI), rangefinder on J17, SAM-M10Q GPS, Pi storage |
 
-## Power Management and Controls Board (Rev 2)
+## Power Management and Controls Board (Rev 3)
 
 Raspberry Pi 3 A+ HAT that takes the battery input and protects it, regulates 5 V and 3.3 V, powers the actuators, drives the Dynamixel bus and handles safety control. It supplies 3.3 V and the I2C bus to the sensor board through J15.
+
+Rev 3 is the Rev 2 board moved from 2 layers to 4 layers. The schematic, parts, placement, outline and silkscreen are unchanged. The 2-layer Rev 2 design, as published in the [Rev 2 (PDR) release](https://github.com/bjornhbengtsson/AHPR-Electrical-Boards/releases/tag/v2.0-pdr), stays in [`AHPR_Power_Management_and_Controls_Board/`](AHPR_Power_Management_and_Controls_Board). Rev 3 has not been ordered or built yet.
 
 ### Schematic
 
@@ -91,17 +93,42 @@ Raspberry Pi 3 A+ HAT that takes the battery input and protects it, regulates 5 
 
 ![Power board schematic, sheet 5: Pi Interface and I/O](images/power_board_schematic_5.jpg)
 
+### Stackup
+
+JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, at no extra charge.
+
+| Layer | Use | Copper | Dielectric below |
+| --- | --- | --- | --- |
+| L1 Top | Parts, power pours, signals | 1 oz (0.035 mm) | 0.2104 mm 7628 prepreg |
+| L2 | Solid ground | 0.5 oz (0.0152 mm) | 1.065 mm core |
+| L3 | Solid ground | 0.5 oz (0.0152 mm) | 0.2104 mm 7628 prepreg |
+| L4 Bottom | Signals, ground pour, J2 | 1 oz (0.035 mm) | |
+
+Every top and bottom trace has a ground plane 0.21 mm away. Other changes from Rev 2: wider battery and actuator power necks, 0.3 mm minimum hole, and 24 more ground stitching vias. The full list is in the [board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md).
+
 ### 2D layout
 
-Top layer, with the component pads, power pours, signal routing and polarity marks.
+The four copper layers, rendered from the Gerber files.
 
-![Power board 2D layout, top layer](images/power_board_2d_top.png)
+Layer 1, top: component pads, power pours and signal routing.
 
-Bottom layer, showing the ground pour, stitching vias, bottom-side signal routes and the connector pin labels.
+![Power board copper, layer 1 (top)](AHPR_Power_Management_and_Controls_Board_Rev3/images/rev3_L1_top.png)
 
-![Power board 2D layout, bottom layer](images/power_board_2d.png)
+Layer 2: ground.
+
+![Power board copper, layer 2 (ground)](AHPR_Power_Management_and_Controls_Board_Rev3/images/rev3_L2_gnd.png)
+
+Layer 3: ground.
+
+![Power board copper, layer 3 (ground)](AHPR_Power_Management_and_Controls_Board_Rev3/images/rev3_L3_gnd.png)
+
+Layer 4, bottom, seen through the board from the top side: ground pour and bottom-side signal routes.
+
+![Power board copper, layer 4 (bottom)](AHPR_Power_Management_and_Controls_Board_Rev3/images/rev3_L4_bottom.png)
 
 ### 3D model
+
+The 3D pictures were taken from Rev 2. Rev 3 has the same parts in the same places.
 
 ![Power board 3D model](images/power_board_3d.png)
 
@@ -119,12 +146,12 @@ Bottom layer, showing the ground pour, stitching vias, bottom-side signal routes
 
 ### Dimensions
 
-Full 3D model: [`AHPR_Power_Management_and_Controls_Board.step`](AHPR_Power_Management_and_Controls_Board/AHPR_Power_Management_and_Controls_Board.step) (board with all component models, exported from Altium).
+Full 3D model: [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR_Power_Management_and_Controls_Board_Rev3.step) (board with all component models, exported from Altium).
 
 | Side | Dimensions |
 | --- | --- |
 | Outline | 65 x 56 mm, 3 mm corner radius (Raspberry Pi HAT size) |
-| Board thickness | 1.6 mm, 2 copper layers |
+| Board thickness | 1.6 mm, 4 copper layers |
 | Mounting holes | 4 x M2.5 (H1-H4), centres 3.5 mm in from each edge, 58 x 49 mm apart to match the Pi |
 | Top side | All components except J2. Tallest parts are the XT60 battery connector (J1), the buck module (U1) and the electrolytic capacitors |
 | Bottom side | J2, the 2x20 female socket that plugs onto the Pi header |
@@ -138,19 +165,19 @@ Full 3D model: [`AHPR_Power_Management_and_Controls_Board.step`](AHPR_Power_Mana
 
 | File | Contents |
 | --- | --- |
-| [`AHPR_Power_Management_and_Controls_Board.PrjPcb`](AHPR_Power_Management_and_Controls_Board/AHPR_Power_Management_and_Controls_Board.PrjPcb) | Altium project |
-| [`AHPR_Power_Management_and_Controls_Board.PcbDoc`](AHPR_Power_Management_and_Controls_Board/AHPR_Power_Management_and_Controls_Board.PcbDoc) | Routed board |
-| [`AHPR_Power_Management_and_Controls_Board.step`](AHPR_Power_Management_and_Controls_Board/AHPR_Power_Management_and_Controls_Board.step) | 3D model of the assembled board |
-| [`AHPR_Power_Management_and_Controls_Board_Unrouted.PcbDoc`](AHPR_Power_Management_and_Controls_Board/AHPR_Power_Management_and_Controls_Board_Unrouted.PcbDoc) | Same placement and pours with tracks and vias removed |
-| [`Battery_Input_and_Protection.SchDoc`](AHPR_Power_Management_and_Controls_Board/Battery_Input_and_Protection.SchDoc) | Schematic sheet 1 |
-| [`5V_and_3V3_Regulation.SchDoc`](AHPR_Power_Management_and_Controls_Board/5V_and_3V3_Regulation.SchDoc) | Schematic sheet 2 |
-| [`Actuator_Power_and_Dynamixel_Bus.SchDoc`](AHPR_Power_Management_and_Controls_Board/Actuator_Power_and_Dynamixel_Bus.SchDoc) | Schematic sheet 3 |
-| [`Safety_Control.SchDoc`](AHPR_Power_Management_and_Controls_Board/Safety_Control.SchDoc) | Schematic sheet 4 |
-| [`Pi_Interface_and_IO.SchDoc`](AHPR_Power_Management_and_Controls_Board/Pi_Interface_and_IO.SchDoc) | Schematic sheet 5 |
-| [BOM and board definition (PDF)](AHPR_Power_Management_and_Controls_Board/AHPR%20Lotus%20Power%20Management%20PCB%20-%20Rev%202%20BOM%20%26%20Board%20Definition.pdf) | Parts list and board definition |
-| [Connector and GPIO map (PDF)](AHPR_Power_Management_and_Controls_Board/AHPR%20Connector%20%26%20GPIO%20Map.pdf) | Connector pinouts and Pi GPIO assignments |
-| [`Libraries/`](AHPR_Power_Management_and_Controls_Board/Libraries) | Schematic symbols, footprints and 3D models |
-| [Board README](AHPR_Power_Management_and_Controls_Board/README.md) | Board summary, mounting holes and layout notes |
+| [`AHPR_Power_Management_and_Controls_Board_Rev3.PrjPcb`](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR_Power_Management_and_Controls_Board_Rev3.PrjPcb) | Altium project |
+| [`AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc) | Routed 4-layer board |
+| [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR_Power_Management_and_Controls_Board_Rev3.step) | 3D model of the assembled board |
+| [`Battery_Input_and_Protection.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Battery_Input_and_Protection.SchDoc) | Schematic sheet 1 |
+| [`5V_and_3V3_Regulation.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/5V_and_3V3_Regulation.SchDoc) | Schematic sheet 2 |
+| [`Actuator_Power_and_Dynamixel_Bus.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Actuator_Power_and_Dynamixel_Bus.SchDoc) | Schematic sheet 3 |
+| [`Safety_Control.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Safety_Control.SchDoc) | Schematic sheet 4 |
+| [`Pi_Interface_and_IO.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Pi_Interface_and_IO.SchDoc) | Schematic sheet 5 |
+| [BOM and board definition (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Lotus%20Power%20Management%20PCB%20-%20Rev%202%20BOM%20%26%20Board%20Definition.pdf) | Parts list and board definition |
+| [Connector and GPIO map (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Connector%20%26%20GPIO%20Map.pdf) | Connector pinouts and Pi GPIO assignments |
+| [`Libraries/`](AHPR_Power_Management_and_Controls_Board_Rev3/Libraries) | Schematic symbols, footprints and 3D models |
+| [Board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) | Stackup, changes from Rev 2, checks and open items |
+| [`AHPR_Power_Management_and_Controls_Board/`](AHPR_Power_Management_and_Controls_Board) | Rev 2, the 2-layer version |
 
 ## Sensor Board (Rev 2)
 
@@ -210,14 +237,15 @@ Full 3D model: [`AHPR_Sensor_Board.step`](AHPR_Sensor_Board/AHPR_Sensor_Board.st
 
 ## Adding the images
 
-The pictures above are loaded from the [`images/`](images) folder. Save each export under the file name below and it appears in this README with no further edits.
+The pictures above are loaded from the [`images/`](images) folder, except the Rev 3 copper layers, which are in the Rev 3 board folder. Save each export under the file name below and it appears in this README with no further edits.
 
 | File name | Shows |
 | --- | --- |
 | `images/system_block_diagram.png` | System block diagram |
 | `images/power_board_schematic_1.jpg` to `_5.jpg` | Power board schematic sheets 1 to 5 |
-| `images/power_board_2d_top.png` | Power board 2D layout, top layer |
-| `images/power_board_2d.png` | Power board 2D layout, bottom layer |
+| `AHPR_Power_Management_and_Controls_Board_Rev3/images/rev3_L1_top.png`, `rev3_L2_gnd.png`, `rev3_L3_gnd.png`, `rev3_L4_bottom.png` | Power board Rev 3 copper layers 1 to 4 |
+| `images/power_board_2d_top.png` | Power board Rev 2 2D layout, top layer (no longer shown) |
+| `images/power_board_2d.png` | Power board Rev 2 2D layout, bottom layer (no longer shown) |
 | `images/power_board_3d.png` | Power board 3D model |
 | `images/power_board_3d_front.png` | Power board 3D model, front view from the battery connector |
 | `images/power_board_3d_left.png` | Power board 3D model, sensor and rangefinder connector side |
