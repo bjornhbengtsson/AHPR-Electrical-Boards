@@ -2,7 +2,7 @@
 
 Raspberry Pi 3 A+ HAT that handles battery input and protection, 5 V / 3.3 V regulation, actuator power, the Dynamixel bus and safety control for AHPR Lotus. Designed in Altium Designer 26.
 
-Rev 3 is the Rev 2 board moved from 2 layers to 4 layers. The schematic, parts, placement, outline and silkscreen are unchanged from Rev 2. Rev 2 stays in `AHPR_Power_Management_and_Controls_Board/`.
+Rev 3 is the Rev 2 board moved from 2 layers to 4 layers. The placement, outline and silkscreen are unchanged from Rev 2; the circuit changes are listed under [Changes after the datasheet check](#changes-after-the-datasheet-check). Rev 2 is kept in [`Archive/`](../Archive/AHPR_Power_Management_and_Controls_Board).
 
 ## Opening the project
 

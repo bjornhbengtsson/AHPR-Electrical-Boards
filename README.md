@@ -181,7 +181,7 @@ Full 3D model: [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power
 | [Connector and GPIO map (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Connector%20%26%20GPIO%20Map.pdf) | Connector pinouts and Pi GPIO assignments |
 | [`Libraries/`](AHPR_Power_Management_and_Controls_Board_Rev3/Libraries) | Schematic symbols, footprints and 3D models |
 | [Board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) | Stackup, changes from Rev 2, checks and open items |
-| [`AHPR_Power_Management_and_Controls_Board/`](AHPR_Power_Management_and_Controls_Board) | Rev 2, the 2-layer version |
+| [`Archive/`](Archive/AHPR_Power_Management_and_Controls_Board) | Rev 2, the superseded 2-layer version, kept for reference |
 
 ## Sensor Board (Rev 2)
 
