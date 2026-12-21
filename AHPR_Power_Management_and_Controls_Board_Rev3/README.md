@@ -10,7 +10,7 @@ Open `AHPR_Power_Management_and_Controls_Board_Rev3.PrjPcb` in Altium Designer. 
 
 ## Stackup
 
-JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, no extra charge.
+JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, no extra charge. Surface finish is ENIG: its flat pads suit the leadless parts (U1, U6, U12, Q1), which are soldered by hand.
 
 | Layer | Use | Copper | Dielectric below |
 | --- | --- | --- | --- |
@@ -98,10 +98,147 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 ## Board summary
 
 - 65 x 56 mm, 3 mm corner radius, 4 layers, 1.6 mm
-- Mounting holes H1-H4 at (3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5) mm, matching the Pi
+- Mounting holes H1-H4 at (3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5) mm, matching the Pi. They are plated and connected to ground, so metal standoffs join this board's ground to the Pi's; use nylon standoffs if the two ever need to be isolated
 - J2 (2x20 header) on the bottom side, socket facing down onto the Pi; all other parts on top
 - Camera ribbon slot 20 x 3 mm centred at (45, 11.5) mm
 - Smallest hole 0.3 mm, vias 0.6 / 0.3 mm, tented
+
+## What the firmware has to do for this board
+
+The firmware lives in `SunDevilRocketry/leviathan` (Python, on the Pi). This section records the decisions the board makes for it, so they stay with the hardware. Signal names are the net names on the schematic.
+
+### Pi pins
+
+| Net | Header pin | GPIO (BCM) | Direction at the Pi | Notes |
+| --- | --- | --- | --- | --- |
+| `I2C_SDA`, `I2C_SCL` | 3, 5 | 2, 3 | I2C bus 1 | U3 INA226 at 0x40 on this board; BMI270 0x68, BMP390 0x76 and SAM-M10Q 0x42 on the sensor board |
+| `PI_TXD`, `PI_RXD` | 8, 10 | 14, 15 | UART | Rangefinder on J17, through 1 kΩ series resistors |
+| `SERVO_PWM` | 12 | 18 | Output, PWM | Pitch servo on J8, through 100 Ω |
+| `ACT_FAULT_n` | 13 | 27 | Input | Low = eFuse U12 has tripped. Pulled up to 3.3 V on the board |
+| `RF_POWER_EN` | 22 | 25 | Output | High = rangefinder 3.3 V rail on. Held low by R62 until driven |
+| `MOTOR_SAFE_EN_STAT` | 37 | 26 | Input | High = actuator rail is enabled |
+| `MOTOR_ARM` | 38 | 20 | Output | Rising edge arms the actuators. Held low by R36 until driven |
+| `HEARTBEAT` | 40 | 21 | Output | Watchdog input. Held low by R54 until driven |
+
+### Decisions
+
+1. **Feed the watchdog.** U6 expects one falling edge on `HEARTBEAT` every 1.15 s. The window is 0.8 s to 1.6 s: an edge that comes later or earlier pulls `SAFE_OK` low for 200 ms and the actuators lose power. The heartbeat must come from the same loop that does the real work, so a hung loop stops it.
+2. **Program the battery alert at every boot.** U3 powers up with its alert off. Until the firmware writes the limit, only the hardware cutoff protects the pack. The limit is 7.0 V (3.5 V per cell), above the 6.74 V at which U4 turns the 5 V buck, and the Pi, off.
+3. **Treat the alert as the last warning.** Below 6.74 V the Pi loses power with no further notice. When the battery reads under the alert limit the firmware should close its log files and stop starting new actuator moves.
+4. **Arm on purpose, and check that it took.** A rising edge on `MOTOR_ARM` turns the actuator rail on only while `SAFE_OK` is high. The Pi cannot read `SAFE_OK` directly, so after arming it reads `MOTOR_SAFE_EN_STAT`. If that is still low, a fault is holding the rail off: battery over or under voltage, the 5 V rail out of range, the 3.3 V supervisor, or the watchdog.
+5. **A fault never re-arms itself.** After any fault clears, the rail stays off until the firmware sends a new rising edge on `MOTOR_ARM`. It should do that only after deciding the cause is gone.
+6. **Disarm by breaking the heartbeat.** `MOTOR_ARM` can only turn the rail on. The one way software can turn it off is to send two heartbeat edges close together, so the second is too early, or to stop the heartbeat. (This follows from the schematic: `MOTOR_ARM` drives only the latch clock.)
+7. **Recover from an eFuse trip by disarming and re-arming.** When U12 trips on overload it stays off until its enable is cycled, and `ACT_FAULT_n` goes low. It does not clear the latch by itself, so the firmware has to disarm (item 6) and arm again.
+8. **Set the Dynamixel current limits.** The eFuse limits the actuator rail to about 3.6 A. That budget assumes each XL330 has its current limit set to 1.2 A, with the servo taking the rest. The actuators are IDs 1 (deployment) and 2 (sensor package), reached through the U2D2 on the Pi's USB port.
+9. **Turn the rangefinder on after boot.** `RF_POWER_EN` stays low through boot and the pad wait, so the laser draws nothing until the firmware raises it.
+10. **Scale the current reading for the 10 mΩ shunt.** With R2 = 10 mΩ the INA226 calibration value 2048 gives 0.25 mA per count of current and 6.25 mW per count of power, up to 8.19 A.
+
+The Pi must never be powered from its own micro-USB port while it sits on this board: both supplies would drive the same 5 V rail.
+
+### Reference code
+
+This is a starting point for the firmware repository. It has not been run on hardware. The register addresses and bit values are from the TI INA226 datasheet and should be checked against it.
+
+```python
+import threading
+import time
+
+from gpiozero import DigitalInputDevice, DigitalOutputDevice
+from smbus2 import SMBus
+
+# Pi pins (BCM numbers), from schematic sheet 05
+PIN_HEARTBEAT = 21
+PIN_MOTOR_ARM = 20
+PIN_MOTOR_SAFE_EN_STAT = 26
+PIN_ACT_FAULT_N = 27
+PIN_RF_POWER_EN = 25
+
+# U3 INA226
+INA226_ADDR = 0x40
+REG_CONFIG, REG_BUS_V, REG_CURRENT, REG_CAL = 0x00, 0x02, 0x04, 0x05
+REG_MASK_ENABLE, REG_ALERT_LIMIT = 0x06, 0x07
+CONFIG_AVG16 = 0x4527        # 16 averages, 1.1 ms conversions, continuous
+CAL_10_MOHM = 2048           # 0.25 mA per count with the 10 mOhm shunt (R2)
+ALERT_BUS_UNDERVOLTAGE = 0x1000
+BUS_V_PER_COUNT = 0.00125
+AMPS_PER_COUNT = 0.00025
+
+BATTERY_ALERT_V = 7.0        # above the 6.74 V hardware cutoff
+HEARTBEAT_PERIOD_S = 1.15    # watchdog window is 0.8 s to 1.6 s
+
+
+def _swap(word):
+    """INA226 registers are big-endian; SMBus words are little-endian."""
+    return ((word & 0xFF) << 8) | (word >> 8)
+
+
+class PowerBoard:
+    def __init__(self, bus=1):
+        self.bus = SMBus(bus)
+        self.heartbeat = DigitalOutputDevice(PIN_HEARTBEAT, initial_value=False)
+        self.motor_arm = DigitalOutputDevice(PIN_MOTOR_ARM, initial_value=False)
+        self.rf_power = DigitalOutputDevice(PIN_RF_POWER_EN, initial_value=False)
+        self.rail_enabled = DigitalInputDevice(PIN_MOTOR_SAFE_EN_STAT)
+        self.efuse_ok = DigitalInputDevice(PIN_ACT_FAULT_N)   # low = tripped
+        self._last_beat = 0.0
+        self._write(REG_CONFIG, CONFIG_AVG16)
+        self._write(REG_CAL, CAL_10_MOHM)
+        self._write(REG_ALERT_LIMIT, round(BATTERY_ALERT_V / BUS_V_PER_COUNT))
+        self._write(REG_MASK_ENABLE, ALERT_BUS_UNDERVOLTAGE)
+
+    def _write(self, reg, value):
+        self.bus.write_word_data(INA226_ADDR, reg, _swap(value))
+
+    def _read(self, reg):
+        return _swap(self.bus.read_word_data(INA226_ADDR, reg))
+
+    def battery_volts(self):
+        return self._read(REG_BUS_V) * BUS_V_PER_COUNT
+
+    def battery_amps(self):
+        raw = self._read(REG_CURRENT)
+        return (raw - 0x10000 if raw & 0x8000 else raw) * AMPS_PER_COUNT
+
+    def battery_low(self):
+        return self.battery_volts() < BATTERY_ALERT_V
+
+    def beat(self):
+        """Call from the main loop. Sends one falling edge per period."""
+        now = time.monotonic()
+        if now - self._last_beat >= HEARTBEAT_PERIOD_S:
+            self.heartbeat.on()
+            time.sleep(0.01)
+            self.heartbeat.off()
+            self._last_beat = now
+
+    def arm(self):
+        """Rising edge on MOTOR_ARM. Returns True if the actuator rail came on."""
+        self.motor_arm.off()
+        time.sleep(0.01)
+        self.motor_arm.on()
+        time.sleep(0.05)
+        return self.rail_enabled.value == 1
+
+    def disarm(self):
+        """Two edges 50 ms apart: the second is early, so the watchdog trips
+        and clears the latch."""
+        self.motor_arm.off()
+        for _ in range(2):
+            self.heartbeat.on()
+            time.sleep(0.01)
+            self.heartbeat.off()
+            time.sleep(0.05)
+        self._last_beat = time.monotonic()
+
+    def efuse_tripped(self):
+        return self.efuse_ok.value == 0
+```
+
+Three things this code does not settle and a bench test should:
+
+- How long after power-up the watchdog starts timing, and so when the first heartbeat edge is due.
+- Whether 7.0 V is clear of the dip when both actuators and the servo start together.
+- Whether a 10 ms heartbeat pulse and a 50 ms wait after arming are long enough.
 
 ## Checks
 
@@ -127,7 +264,7 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 - 14 signal vias have no room for a ground via within 2 mm. They still have both ground planes around them.
 - The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
 - The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
-- The U3 actuator undervoltage alert is 7.0 V (3.5 V per cell), which is 0.26 V above the 6.74 V hardware cutoff. It was 6.4 V. It is set in firmware, which is not in this repository, so the firmware still has to be given the new value.
+- The U3 actuator undervoltage alert is 7.0 V (3.5 V per cell), 0.26 V above the 6.74 V hardware cutoff. It was 6.4 V. The firmware is not written yet; the section above says what it has to do, and its reference code has not been run on hardware.
 - The STEP model was not regenerated after the C1 and R5/R53 changes. It is unaffected: no part moved.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.
