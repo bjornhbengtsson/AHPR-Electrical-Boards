@@ -35,12 +35,13 @@ Parts for one board, taken from [`AHPR_Sensor_Board.SchDoc`](AHPR_Sensor_Board.S
 | 4 | TP3, TP4, TP5, TP6 | Bare copper test pads: TP3 GPS TXD, TP4 GPS RXD, TP5 TIMEPULSE, TP6 SAFEBOOT_N |
 | 4 | H1, H2, H3, H4 | M2.5 plated mounting holes (2.75 mm hole, 6 mm pad), tied to GND |
 
-## Supply status, checked 2026-12-21
+## Supply status
 
-- **C1 to C4, C7, C8 and C6:** Murata is discontinuing the earlier part numbers (`GRM188R71H104KA93D` and `GRM188R71A105KA61D`), and DigiKey and Mouser already list them as obsolete. The parts above are the same value, dielectric, tolerance and case size with a higher voltage rating, in production at Murata and in stock at DigiKey. They are the same two part numbers the power board uses.
-- **U2 (BMP390):** in production, but DigiKey and Mouser both had none in stock. DigiKey expected 111 on 2027-01-04; Mouser had stock on order.
-- **C5:** in production. The `L` reel was out of stock at DigiKey and Mouser; Mouser had the same capacitor on the `K` reel (`GRM21BR71A106KA73K`).
-- Every other line was listed as active with stock at DigiKey or Mouser.
+Checked 2026-12-21: every part number above was in stock at an authorised distributor (DigiKey, Mouser, Newark or Avnet) except the one below, which is in production and on order at DigiKey and Mouser.
+
+| Part number | Designators | Order this instead |
+| --- | --- | --- |
+| BMP390 | U2 | [BMP384](https://www.mouser.com/c/?q=BMP384), if the BMP390 cannot be had in time. Same pinout, supply range and I2C address (0x76), and it solders onto the same pads. It reads chip ID 0x50 instead of 0x60, is less accurate (relative accuracy ±9 Pa against ±3 Pa) and is 0.95 mm tall instead of 0.75 mm |
 
 ## Assembly notes
 

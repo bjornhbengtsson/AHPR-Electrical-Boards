@@ -1,10 +1,10 @@
 Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Number,Fitted,Notes
 1,1,C1,220 uF,"Aluminium electrolytic capacitor, 25 V, 20%, FK series, 5000 h, vibration-proof type, 0.16 Ohm at 100 kHz","SMD can, 8 x 10.5 mm",Panasonic,EEE-FK1E221GV,Yes,Battery input bulk; its ESR damps hot-plug ringing. The board footprint is the Panasonic land pattern for this vibration-proof type
 2,1,C2,10 uF,"Ceramic capacitor, 25 V, X7R, 10%",1206,Murata,GRM31CR71E106KA12L,Yes,Battery input decoupling
-3,9,"C3, C4, C5, C27, C28, C30, C41, C42, C44",100 nF,"Ceramic capacitor, 100 V, X7R, 10%",0603,Murata,GRM188R72A104KA35D,Yes,"Decoupling, including the U3 and U4 supplies. Replaces GRM188R71H104KA93D (50 V) and GRM188R71E104KA01D (25 V)"
-4,4,"C6, C7, C8, C9",22 uF,"Ceramic capacitor, 25 V, X7R, 10%",1210,Murata,GRM32ER71E226KE15L,Yes,"Buck input (C6, C7) and buck output (C8, C9). On C8 and C9 it replaces GRM32ER71A226KE20L (10 V)"
+3,9,"C3, C4, C5, C27, C28, C30, C41, C42, C44",100 nF,"Ceramic capacitor, 100 V, X7R, 10%",0603,Murata,GRM188R72A104KA35D,Yes,"Decoupling, including the U3 and U4 supplies"
+4,4,"C6, C7, C8, C9",22 uF,"Ceramic capacitor, 25 V, X7R, 10%",1210,Murata,GRM32ER71E226KE15L,Yes,"Buck input (C6, C7) and buck output (C8, C9)"
 5,2,"C10, C40",220 uF,"Aluminium electrolytic capacitor, 6.3 V, FK series",SMD can,Panasonic,EEE-FK0J221P,Yes,+5V bulk at the Pi header (C10) and +5V_ACT bulk (C40)
-6,5,"C11, C12, C38, C45, C46",1 uF,"Ceramic capacitor, 16 V, X7R, 10%, AEC-Q200 grade",0603,Murata,GRT188R71C105KE13D,Yes,"LDO input and output (U2, U13) and U12 input. Replaces GRM188R71A105KA61D (10 V)"
+6,5,"C11, C12, C38, C45, C46",1 uF,"Ceramic capacitor, 16 V, X7R, 10%, AEC-Q200 grade",0603,Murata,GRT188R71C105KE13D,Yes,"LDO input and output (U2, U13) and U12 input"
 7,1,C13,330 uF,"Aluminium electrolytic capacitor, 6.3 V, FK series",SMD can,Panasonic,EEE-FK0J331P,Yes,Servo bulk at J8
 8,2,"C26, C39",47 nF,"Ceramic capacitor, 50 V, X7R, 10%",0603,Yageo,CC0603KRX7R9BB473,Yes,U5 reset delay (C26) and U12 output ramp (C39)
 9,1,C47,10 uF,"Ceramic capacitor, 10 V, X7R, 10%",0805,Murata,GRM21BR71A106KA73L,Yes,Rangefinder bulk at J17
@@ -20,19 +20,19 @@ Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Nu
 19,1,J8,3-pin KK 254,"Header, 2.54 mm pitch, vertical, friction lock",Through hole,Molex,22-23-2031,Yes,Pitch servo
 20,3,"J12, J13, J14",3-pin JST EH,"Header, 2.5 mm pitch, vertical",Through hole,JST,B3B-EH-A(LF)(SN),Yes,"J12 from the U2D2 adapter, J13 and J14 to the XL330 motors"
 21,2,"J15, J17",4-pin JST GH,"Header, 1.25 mm pitch, right angle, SMD",SMD,JST,SM04B-GHS-TB(LF)(SN),Yes,"J15 sensor board, J17 rangefinder"
-22,1,Q1,P-channel MOSFET,"P-channel MOSFET, -30 V, 7.0 mOhm max at VGS -10 V, VGS +/-20 V",PowerPAK 1212-8,Vishay,SI7625DN-T1-GE3,Yes,"Reverse-polarity protection. Changed from Infineon BSZ086P03NS3GATMA1, which no authorised distributor had in stock on 2026-12-21 (DigiKey quotes 52 weeks). The Vishay part has the same pinout and sits on the unchanged Q1 footprint, which was drawn for the Infineon package. D2 holds the gate at 12 V, inside its +/-20 V rating. The Infineon part still fits if it comes back into stock"
+22,1,Q1,P-channel MOSFET,"P-channel MOSFET, -30 V, 7.0 mOhm max at VGS -10 V, VGS +/-20 V",PowerPAK 1212-8,Vishay,SI7625DN-T1-GE3,Yes,"Reverse-polarity protection. Same pinout as Infineon BSZ086P03NS3GATMA1, whose package the footprint was drawn for, so either part fits. D2 holds the gate at 12 V, inside the Vishay part's +/-20 V rating"
 23,6,"R1, R6, R8, R35, R40, R57",10 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-0710KL,Yes,R1 Q1 gate pulldown / R6 and R8 divider lower legs / R35 SAFE_OK pull-up / R40 status series / R57 fault pull-up
 24,1,R2,10 mOhm,"Current-sense resistor, 1%, 1 W",2512,Vishay,WSL2512R0100FEA,Yes,Battery current shunt for U3
-25,1,R5,169 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07169KL,Yes,Undervoltage divider; was 150 kOhm. With R53 it sets the buck to turn off at 6.74 V and on at 7.18 V
+25,1,R5,169 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07169KL,Yes,Undervoltage divider. With R53 it sets the buck to turn off at 6.74 V and on at 7.18 V
 26,1,R7,210 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07210KL,Yes,Overvoltage divider
 27,1,R9,1.30 kOhm,"Thin-film resistor, 0.1%, 25 ppm/deg C, 0.1 W",0603,Yageo,RT0603BRD071K3L,Yes,U1 output trim
 28,1,R10,2.2 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-072K2L,Yes,D3 current limit
 29,2,"R33, R34",0 Ohm,"Thick-film jumper, 1 A",0603,Yageo,RC0603JR-070RL,Yes,U6 window select
 30,4,"R36, R54, R56, R62",100 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07100KL,Yes,Pulldowns
-31,1,R41,1.5 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-071K5L,Yes,"D5 current limit. The sheet and its current calculation say 1.5 kOhm. The part-number field and symbol name used to say RC0603FR-0715KL, a 15 kOhm part, and now both say RC0603FR-071K5L"
+31,1,R41,1.5 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-071K5L,Yes,D5 current limit
 32,1,R45,100 Ohm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07100RL,Yes,Servo PWM series resistor
-33,1,R52,20 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-0720KL,Yes,"U4 OUTA pull-up. The schematic described a generic 20 kOhm, 1%, 0.1 W, 0603 part; this matching Yageo number is now in its part-number field"
-34,1,R53,3.3 MOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-073M3L,Yes,U4 hysteresis; was 2.2 MOhm
+33,1,R52,20 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-0720KL,Yes,U4 OUTA pull-up
+34,1,R53,3.3 MOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-073M3L,Yes,U4 hysteresis
 35,1,R55,562 Ohm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07562RL,Yes,U12 current limit set
 36,2,"R58, R59",1 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-071KL,Yes,Rangefinder UART series resistors
 37,9,"TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9",Test point,"SMD test point, micro-miniature","SMD, 3.4 x 1.8 mm pad",Keystone Electronics,5015,Yes,TP1 VBAT_RAW / TP2 VBAT_PROTECTED / TP3 GND / TP4 +5V / TP5 +3V3_LOGIC / TP6 +5V_ACT / TP7 SAFE_OK / TP8 MOTOR_SAFE_EN / TP9 HEARTBEAT

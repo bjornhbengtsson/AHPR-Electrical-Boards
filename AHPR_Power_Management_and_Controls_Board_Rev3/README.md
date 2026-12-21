@@ -245,7 +245,7 @@ The board has 167 vias, 98 of them ground.
 
 #### Circuit and parts
 
-Every BOM line was checked against its datasheet. Five things changed as a result.
+Every BOM line was checked against its datasheet. Six things changed as a result.
 
 **C1 footprint.** C1 is Panasonic's vibration-proof EEE-FK1E221GV. Its pads were 2.0 x 2.0 mm, 6.0 mm centre to centre, which matches neither of Panasonic's land patterns. They are now the vibration-proof size F pattern from the FK datasheet (ABA0000C1181, page 2):
 
@@ -275,6 +275,8 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 | C8, C9 | `GRM32ER71A226KE20L`, 22 µF 10 V | `GRM32ER71E226KE15L`, 22 µF 25 V (already on C6, C7) |
 
 **Q1.** Infineon `BSZ086P03NS3GATMA1` was out of stock at every authorised distributor checked on 2026-12-21, with a 52-week lead time at DigiKey. Q1 is now Vishay `SI7625DN-T1-GE3`: P-channel, -30 V, 7.0 mΩ max at -10 V, same pinout, in stock at DigiKey. The footprint did not change. It was drawn for the Infineon package, and the Vishay drawing (PowerPAK 1212-8) puts every lead and the drain pad on the existing pads, nominally and at the tolerance limits no worse than the Infineon part. The Vishay gate is rated ±20 V instead of ±25 V; D2 holds it at 12 V. Neither maker states the two packages are interchangeable, so the fit rests on the two drawings.
+
+**R41 and R52 part numbers.** R41's part-number field and symbol name said `RC0603FR-0715KL`, a 15 kΩ part, while the sheet and its current calculation say 1.5 kΩ. Both now say `RC0603FR-071K5L`. R52 was described as a generic 20 kΩ, 1%, 0.1 W, 0603 part and now carries `RC0603FR-0720KL`.
 
 **Undervoltage alert.** The U3 alert that the firmware sets moved from 6.4 V to 7.0 V (3.5 V per cell), so it still comes before the higher hardware cutoff.
 

@@ -1,6 +1,6 @@
 # Power Management and Controls Board (Rev 3) – Bill of Materials
 
-Parts for one board, read from the five schematic sheets and [`AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc`](AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc) in Altium. The schematic and the board list the same 89 components. Rev 3 differs from Rev 2 in R5 and R53, which changed value to raise the undervoltage cutoff, and in three ceramic capacitor lines whose Rev 2 part numbers are being discontinued; the bare board changed from 2 to 4 layers. Every line was checked against the text on the schematic sheets and against the datasheet or product page from the manufacturer, or a distributor page where that would not load. Part numbers link to a Mouser search. A spreadsheet copy for ordering is in [`BOM.csv`](BOM.csv).
+Parts for one board, read from the five schematic sheets and [`AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc`](AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc) in Altium. The schematic and the board list the same 89 components. Every line was checked against the text on the schematic sheets and against the datasheet or product page from the manufacturer, or a distributor page where that would not load. Part numbers link to a Mouser search. A spreadsheet copy for ordering is in [`BOM.csv`](BOM.csv).
 
 **Per board:** 84 placed parts, 45 part numbers, plus C29 left unfitted. J2 sits on the bottom side; every other part is on the top side.
 
@@ -67,30 +67,26 @@ Parts for one board, read from the five schematic sheets and [`AHPR_Power_Manage
 | --- | --- | --- | --- |
 | 4 | H1, H2, H3, H4 | M2.5 plated mounting holes | On the Pi 58 x 49 mm pattern. |
 
-## Part numbers settled against the datasheets
-
-- **Q1:** Reverse-polarity protection. Changed from Infineon BSZ086P03NS3GATMA1, which no authorised distributor had in stock on 2026-12-21 (DigiKey quotes 52 weeks). The Vishay part has the same pinout and sits on the unchanged Q1 footprint, which was drawn for the Infineon package. D2 holds the gate at 12 V, inside its ±20 V rating. The Infineon part still fits if it comes back into stock.
-- **R41:** D5 current limit. The sheet and its current calculation say 1.5 kΩ. The part-number field and symbol name used to say RC0603FR-0715KL, a 15 kΩ part, and now both say RC0603FR-071K5L.
-- **R52:** U4 OUTA pull-up. The schematic described a generic 20 kΩ, 1%, 0.1 W, 0603 part; this matching Yageo number is now in its part-number field.
-
 ## Supply status
 
-Checked on the manufacturer and distributor pages on 2026-12-21.
+Checked 2026-12-21: every part number above was in stock at an authorised distributor (DigiKey, Mouser, Newark, Avnet or LCSC) except the three below, which are in production and on order at DigiKey and Mouser.
 
-- **Q1:** Infineon BSZ086P03NS3GATMA1 and BSZ086P03NS3EGATMA1 show no stock at DigiKey (52 weeks), Newark, Avnet or TME; Mouser, Arrow and RS could not be checked, and only brokers list stock. Q1 is now Vishay SI7625DN-T1-GE3, which DigiKey had in stock (59,901).
-- **100 nF and 1 µF capacitors:** the Rev 2 part numbers (GRM188R71H104KA93D, GRM188R71E104KA01D, GRM188R71A105KA61D) are marked "To Be Discontinued" by Murata and were replaced with parts Murata lists as in production. Murata has no general-purpose (GRM) 1 µF X7R 0603 left in production, so that line is the GRT grade.
-- **22 µF capacitors:** GRM32ER71A226KE20L (10 V) is not recommended for new designs, so C8 and C9 now use the 25 V part already on C6 and C7. Murata lists it as in production and DigiKey had stock; Mouser marks it end of life. If it becomes hard to get, Taiyo Yuden EMK325B7226KM-PR or Yageo CC1210KFX7R7BB226 (22 µF, 16 V, X7R, 1210) fit C8 and C9 only; C6 and C7 sit on the battery side and need the 25 V rating.
+| Part number | Designators | Order this instead |
+| --- | --- | --- |
+| TLV75533PDBVR | U2, U13 | [TLV75733PDBVR](https://www.mouser.com/c/?q=TLV75733PDBVR), the 1 A version of the same regulator: same SOT-23-5 pinout, input range, capacitors and enable thresholds |
+| INA226AIDGSR | U3 | [INA226AIDGST](https://www.mouser.com/c/?q=INA226AIDGST), the same part on a 250-piece reel |
+| SN74LVC1G74DCUR | U7 | [SN74LVC1G74DCUT](https://www.mouser.com/c/?q=SN74LVC1G74DCUT), the same part on a 250-piece reel |
 
-## What each line is for
+## What each component is for
 
 | Designators | Use |
 | --- | --- |
 | C1 | Battery input bulk; its ESR damps hot-plug ringing. The board footprint is the Panasonic land pattern for this vibration-proof type |
 | C2 | Battery input decoupling |
-| C3, C4, C5, C27, C28, C30, C41, C42, C44 | Decoupling, including the U3 and U4 supplies. Replaces GRM188R71H104KA93D (50 V) and GRM188R71E104KA01D (25 V) |
-| C6, C7, C8, C9 | Buck input (C6, C7) and buck output (C8, C9). On C8 and C9 it replaces GRM32ER71A226KE20L (10 V) |
+| C3, C4, C5, C27, C28, C30, C41, C42, C44 | Decoupling, including the U3 and U4 supplies. |
+| C6, C7, C8, C9 | Buck input (C6, C7) and buck output (C8, C9). |
 | C10, C40 | +5V bulk at the Pi header (C10) and +5V_ACT bulk (C40) |
-| C11, C12, C38, C45, C46 | LDO input and output (U2, U13) and U12 input. Replaces GRM188R71A105KA61D (10 V) |
+| C11, C12, C38, C45, C46 | LDO input and output (U2, U13) and U12 input. |
 | C13 | Servo bulk at J8 |
 | C26, C39 | U5 reset delay (C26) and U12 output ramp (C39) |
 | C47 | Rangefinder bulk at J17 |
@@ -106,16 +102,19 @@ Checked on the manufacturer and distributor pages on 2026-12-21.
 | J8 | Pitch servo |
 | J12, J13, J14 | J12 from the U2D2 adapter, J13 and J14 to the XL330 motors |
 | J15, J17 | J15 sensor board, J17 rangefinder |
+| Q1 | Reverse-polarity protection. Same pinout as Infineon BSZ086P03NS3GATMA1, whose package the footprint was drawn for, so either part fits. D2 holds the gate at 12 V, inside the Vishay part's ±20 V rating |
 | R1, R6, R8, R35, R40, R57 | R1 Q1 gate pulldown / R6 and R8 divider lower legs / R35 SAFE_OK pull-up / R40 status series / R57 fault pull-up |
 | R2 | Battery current shunt for U3 |
-| R5 | Undervoltage divider; was 150 kΩ. With R53 it sets the buck to turn off at 6.74 V and on at 7.18 V |
+| R5 | Undervoltage divider. With R53 it sets the buck to turn off at 6.74 V and on at 7.18 V |
 | R7 | Overvoltage divider |
 | R9 | U1 output trim |
 | R10 | D3 current limit |
 | R33, R34 | U6 window select |
 | R36, R54, R56, R62 | Pulldowns |
+| R41 | D5 current limit |
 | R45 | Servo PWM series resistor |
-| R53 | U4 hysteresis; was 2.2 MΩ |
+| R52 | U4 OUTA pull-up |
+| R53 | U4 hysteresis |
 | R55 | U12 current limit set |
 | R58, R59 | Rangefinder UART series resistors |
 | TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9 | TP1 VBAT_RAW / TP2 VBAT_PROTECTED / TP3 GND / TP4 +5V / TP5 +3V3_LOGIC / TP6 +5V_ACT / TP7 SAFE_OK / TP8 MOTOR_SAFE_EN / TP9 HEARTBEAT |
