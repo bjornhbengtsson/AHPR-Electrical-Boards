@@ -1,6 +1,6 @@
 Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Number,Fitted,Notes
-1,6,"C1, C2, C3, C4, C7, C8",100 nF,"Ceramic capacitor, 50 V, X7R, 10%",0603 (1608 metric),Murata,GRM188R71H104KA93D,Yes,Decoupling: U1 (C1 C2) / U2 (C3 C4) / U3 VCC (C7) and V_IO (C8)
-2,1,C6,1 uF,"Ceramic capacitor, 10 V, X7R, 10%",0603 (1608 metric),Murata,GRM188R71A105KA61D,Yes,GPS supply (+3V3_GPS)
+1,6,"C1, C2, C3, C4, C7, C8",100 nF,"Ceramic capacitor, 100 V, X7R, 10%",0603 (1608 metric),Murata,GRM188R72A104KA35D,Yes,Decoupling: U1 (C1 C2) / U2 (C3 C4) / U3 VCC (C7) and V_IO (C8)
+2,1,C6,1 uF,"Ceramic capacitor, 16 V, X7R, 10%, AEC-Q200 grade",0603 (1608 metric),Murata,GRT188R71C105KE13D,Yes,GPS supply (+3V3_GPS)
 3,1,C5,10 uF,"Ceramic capacitor, 10 V, X7R, 10%",0805 (2012 metric),Murata,GRM21BR71A106KA73L,Yes,GPS supply bulk (+3V3_GPS)
 4,1,FB1,220 Ohm @ 100 MHz,"Chip ferrite bead, 0.05 Ohm DCR",0603 (1608 metric),Murata,BLM18KG221SN1D,Yes,Isolates +3V3_GPS from +3V3
 5,1,R4,1 kOhm,"Thick-film resistor, 1%, 0.1 W",0603 (1608 metric),Yageo,RC0603FR-071KL,Yes,Power LED current limit

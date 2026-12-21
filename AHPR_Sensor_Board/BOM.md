@@ -8,8 +8,8 @@ Parts for one board, taken from [`AHPR_Sensor_Board.SchDoc`](AHPR_Sensor_Board.S
 
 | # | Qty | Designators | Value | Description | Package | Manufacturer | Part number |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 6 | C1, C2, C3, C4, C7, C8 | 100 nF | Ceramic capacitor, 50 V, X7R, 10% | 0603 | Murata | [GRM188R71H104KA93D](https://www.mouser.com/c/?q=GRM188R71H104KA93D) |
-| 2 | 1 | C6 | 1 µF | Ceramic capacitor, 10 V, X7R, 10% | 0603 | Murata | [GRM188R71A105KA61D](https://www.mouser.com/c/?q=GRM188R71A105KA61D) |
+| 1 | 6 | C1, C2, C3, C4, C7, C8 | 100 nF | Ceramic capacitor, 100 V, X7R, 10% | 0603 | Murata | [GRM188R72A104KA35D](https://www.mouser.com/c/?q=GRM188R72A104KA35D) |
+| 2 | 1 | C6 | 1 µF | Ceramic capacitor, 16 V, X7R, 10%, AEC-Q200 grade | 0603 | Murata | [GRT188R71C105KE13D](https://www.mouser.com/c/?q=GRT188R71C105KE13D) |
 | 3 | 1 | C5 | 10 µF | Ceramic capacitor, 10 V, X7R, 10% | 0805 | Murata | [GRM21BR71A106KA73L](https://www.mouser.com/c/?q=GRM21BR71A106KA73L) |
 | 4 | 1 | FB1 | 220 Ω @ 100 MHz | Chip ferrite bead, 0.05 Ω DCR | 0603 | Murata | [BLM18KG221SN1D](https://www.mouser.com/c/?q=BLM18KG221SN1D) |
 | 5 | 1 | R4 | 1 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-071KL](https://www.mouser.com/c/?q=RC0603FR-071KL) |
@@ -34,6 +34,13 @@ Parts for one board, taken from [`AHPR_Sensor_Board.SchDoc`](AHPR_Sensor_Board.S
 | --- | --- | --- |
 | 4 | TP3, TP4, TP5, TP6 | Bare copper test pads: TP3 GPS TXD, TP4 GPS RXD, TP5 TIMEPULSE, TP6 SAFEBOOT_N |
 | 4 | H1, H2, H3, H4 | M2.5 plated mounting holes (2.75 mm hole, 6 mm pad), tied to GND |
+
+## Supply status, checked 2026-12-21
+
+- **C1 to C4, C7, C8 and C6:** Murata is discontinuing the earlier part numbers (`GRM188R71H104KA93D` and `GRM188R71A105KA61D`), and DigiKey and Mouser already list them as obsolete. The parts above are the same value, dielectric, tolerance and case size with a higher voltage rating, in production at Murata and in stock at DigiKey. They are the same two part numbers the power board uses.
+- **U2 (BMP390):** in production, but DigiKey and Mouser both had none in stock. DigiKey expected 111 on 2027-01-04; Mouser had stock on order.
+- **C5:** in production. The `L` reel was out of stock at DigiKey and Mouser; Mouser had the same capacitor on the `K` reel (`GRM21BR71A106KA73K`).
+- Every other line was listed as active with stock at DigiKey or Mouser.
 
 ## Assembly notes
 
