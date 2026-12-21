@@ -173,7 +173,9 @@ Full 3D model: [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power
 | [`Actuator_Power_and_Dynamixel_Bus.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Actuator_Power_and_Dynamixel_Bus.SchDoc) | Schematic sheet 3 |
 | [`Safety_Control.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Safety_Control.SchDoc) | Schematic sheet 4 |
 | [`Pi_Interface_and_IO.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Pi_Interface_and_IO.SchDoc) | Schematic sheet 5 |
-| [BOM and board definition (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Lotus%20Power%20Management%20PCB%20-%20Rev%202%20BOM%20%26%20Board%20Definition.pdf) | Parts list and board definition |
+| [`BOM.md`](AHPR_Power_Management_and_Controls_Board_Rev3/BOM.md) | Rev 3 bill of materials with part links |
+| [`BOM.csv`](AHPR_Power_Management_and_Controls_Board_Rev3/BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
+| [Rev 2 BOM and board definition (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Lotus%20Power%20Management%20PCB%20-%20Rev%202%20BOM%20%26%20Board%20Definition.pdf) | Rev 2 parts list with the design notes; the board definition pages describe the 2-layer board |
 | [Connector and GPIO map (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Connector%20%26%20GPIO%20Map.pdf) | Connector pinouts and Pi GPIO assignments |
 | [`Libraries/`](AHPR_Power_Management_and_Controls_Board_Rev3/Libraries) | Schematic symbols, footprints and 3D models |
 | [Board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) | Stackup, changes from Rev 2, checks and open items |

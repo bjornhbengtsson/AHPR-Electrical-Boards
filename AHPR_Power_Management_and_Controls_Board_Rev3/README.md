@@ -83,7 +83,9 @@ The board has 167 vias, 98 of them ground.
 | `AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc` | Routed 4-layer board |
 | `AHPR_Power_Management_and_Controls_Board_Rev3.step` | 3D model |
 | `*.SchDoc`, sheet JPGs | Schematic, same as Rev 2 |
-| `AHPR Lotus Power Management PCB - Rev 2 BOM & Board Definition.pdf` | BOM; still valid, no parts changed |
+| [`BOM.md`](BOM.md) | Rev 3 bill of materials with part links |
+| [`BOM.csv`](BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
+| `AHPR Lotus Power Management PCB - Rev 2 BOM & Board Definition.pdf` | Rev 2 parts list with the design notes; its board definition pages describe the 2-layer board |
 | `Project Outputs for .../` | Gerbers (`.GTL`, `.G1`, `.G2`, `.GBL`, ...), NC drill and `AHPR_Power_Board_Rev3_Gerbers.zip`. Not tracked by git. |
 
 ## Not yet done
@@ -91,6 +93,5 @@ The board has 167 vias, 98 of them ground.
 - 14 signal vias have no room for a ground via within 2 mm. They still have both ground planes around them.
 - The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
 - The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
-- The STEP model was exported before the routing pass. Parts and outline are the same; only vias and copper changed.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.

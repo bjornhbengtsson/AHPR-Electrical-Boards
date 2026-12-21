@@ -1,0 +1,51 @@
+Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Number,Fitted,Notes
+1,1,C1,220 uF,"Aluminium electrolytic capacitor, 25 V, 20%, FK series, 5000 h, vibration-proof type, 0.16 Ohm at 100 kHz","SMD can, 8 x 10.5 mm",Panasonic,EEE-FK1E221GV,Yes,Battery input bulk; its ESR damps hot-plug ringing
+2,1,C2,10 uF,"Ceramic capacitor, 25 V, X7R, 10%",1206,Murata,GRM31CR71E106KA12L,Yes,Battery input decoupling
+3,7,"C3, C27, C28, C30, C41, C42, C44",100 nF,"Ceramic capacitor, 50 V, X7R, 10%",0603,Murata,GRM188R71H104KA93D,Yes,"Decoupling. Murata lists this part as to be discontinued and DigiKey as obsolete. Any 0603 X7R 10% capacitor of the same value and voltage fits, for example Yageo CC0603KRX7R9BB104"
+4,2,"C4, C5",100 nF,"Ceramic capacitor, 25 V, X7R, 10%",0603,Murata,GRM188R71E104KA01D,Yes,U3 and U4 supply decoupling. Murata lists this part as to be discontinued and DigiKey as obsolete. Any 0603 X7R 10% capacitor of the same value and voltage fits
+5,2,"C6, C7",22 uF,"Ceramic capacitor, 25 V, X7R, 10%",1210,Murata,GRM32ER71E226KE15L,Yes,Buck input
+6,2,"C8, C9",22 uF,"Ceramic capacitor, 10 V, X7R, 10%",1210,Murata,GRM32ER71A226KE20L,Yes,Buck output. Murata lists this part as not recommended for new designs; still stocked
+7,2,"C10, C40",220 uF,"Aluminium electrolytic capacitor, 6.3 V, FK series",SMD can,Panasonic,EEE-FK0J221P,Yes,+5V bulk at the Pi header (C10) and +5V_ACT bulk (C40)
+8,5,"C11, C12, C38, C45, C46",1 uF,"Ceramic capacitor, 10 V, X7R, 10%",0603,Murata,GRM188R71A105KA61D,Yes,"LDO input and output (U2, U13) and U12 input. Murata lists this part as to be discontinued and DigiKey as obsolete. Any 0603 X7R 10% capacitor of the same value and voltage fits, for example Yageo CC0603KRX7R6BB105"
+9,1,C13,330 uF,"Aluminium electrolytic capacitor, 6.3 V, FK series",SMD can,Panasonic,EEE-FK0J331P,Yes,Servo bulk at J8
+10,2,"C26, C39",47 nF,"Ceramic capacitor, 50 V, X7R, 10%",0603,Yageo,CC0603KRX7R9BB473,Yes,U5 reset delay (C26) and U12 output ramp (C39)
+11,1,C47,10 uF,"Ceramic capacitor, 10 V, X7R, 10%",0805,Murata,GRM21BR71A106KA73L,Yes,Rangefinder bulk at J17
+12,1,D1,9.0 V standoff,"TVS diode, unidirectional, 600 W, 10 V min breakdown, 15.4 V clamp at 39 A",SMB,Littelfuse,SMBJ9.0A,Yes,Clamp on the protected battery rail
+13,1,D2,12 V,"Zener diode, 5%, 500 mW",SOD-123,Diodes Inc.,BZT52C12-7-F,Yes,Q1 gate-source clamp
+14,1,D3,Green,"LED, green",0603,Lite-On,LTST-C191KGKT,Yes,+5V indicator
+15,1,D5,Orange,"LED, orange, 605 nm",0603,Lite-On,LTST-C191KFKT,Yes,Actuator rail live indicator; the schematic calls it amber
+16,1,D9,ESD diode,Bidirectional ESD protection diode,SOD-523,Texas Instruments,TPD1E10B06DYAR,Yes,DXL_DATA line
+17,1,F1,5 A,"Fuse, slow-blow, 125 V, Nano2 454 series, 300 A interrupt at 32 VDC",2410,Littelfuse,0454005.MR,Yes,Battery fuse
+18,1,FB1,600 Ohm @ 100 MHz,Chip ferrite bead,1206,Murata,BLM31KN601SN1L,Yes,Isolates the servo branch
+19,1,J1,XT60 male,"Battery connector, right angle, through hole",Through hole,Amass,XT60PW-M,Yes,Battery input
+20,1,J2,2x20 socket,"Tall female header, 2.54 mm pitch, 13.5 mm body",Through hole,Adafruit,1992,Yes,Mates with the Pi 40-pin header; fitted on the bottom side
+21,1,J8,3-pin KK 254,"Header, 2.54 mm pitch, vertical, friction lock",Through hole,Molex,22-23-2031,Yes,Pitch servo
+22,3,"J12, J13, J14",3-pin JST EH,"Header, 2.5 mm pitch, vertical",Through hole,JST,B3B-EH-A(LF)(SN),Yes,"J12 from the U2D2 adapter, J13 and J14 to the XL330 motors"
+23,2,"J15, J17",4-pin JST GH,"Header, 1.25 mm pitch, right angle, SMD",SMD,JST,SM04B-GHS-TB(LF)(SN),Yes,"J15 sensor board, J17 rangefinder"
+24,1,Q1,P-channel MOSFET,"P-channel MOSFET, -30 V, 8.6 mOhm max at VGS -10 V, VGS +/-25 V",PG-TSDSON-8,Infineon,BSZ086P03NS3GATMA1,Yes,Reverse-polarity protection. BSZ086P03NS3GATMA1 is the orderable number for the schematic symbol BSZ086P03NS3 G and is now in its order-number field. BSZ086P03NS3EGATMA1 (named in the Rev 2 parts list) is the same part with gate ESD protection and also fits
+25,6,"R1, R6, R8, R35, R40, R57",10 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-0710KL,Yes,R1 Q1 gate pulldown / R6 and R8 divider lower legs / R35 SAFE_OK pull-up / R40 status series / R57 fault pull-up
+26,1,R2,10 mOhm,"Current-sense resistor, 1%, 1 W",2512,Vishay,WSL2512R0100FEA,Yes,Battery current shunt for U3
+27,1,R5,150 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07150KL,Yes,Undervoltage divider
+28,1,R7,210 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07210KL,Yes,Overvoltage divider
+29,1,R9,1.30 kOhm,"Thin-film resistor, 0.1%, 25 ppm/deg C, 0.1 W",0603,Yageo,RT0603BRD071K3L,Yes,U1 output trim
+30,1,R10,2.2 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-072K2L,Yes,D3 current limit
+31,2,"R33, R34",0 Ohm,"Thick-film jumper, 1 A",0603,Yageo,RC0603JR-070RL,Yes,U6 window select
+32,4,"R36, R54, R56, R62",100 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07100KL,Yes,Pulldowns
+33,1,R41,1.5 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-071K5L,Yes,"D5 current limit. The schematic description and the current calculation on the sheet say 1.5 kOhm, RC0603FR-071K5L; the part-number field in the schematic now says the same. The library symbol is still named RC0603FR-0715KL, which is a 15 kOhm number"
+34,1,R45,100 Ohm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07100RL,Yes,Servo PWM series resistor
+35,1,R52,20 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-0720KL,Yes,"U4 OUTA pull-up. The schematic described a generic 20 kOhm, 1%, 0.1 W, 0603 part; this matching Yageo number is now in its part-number field"
+36,1,R53,2.2 MOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-072M2L,Yes,U4 hysteresis
+37,1,R55,562 Ohm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07562RL,Yes,U12 current limit set
+38,2,"R58, R59",1 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-071KL,Yes,Rangefinder UART series resistors
+39,9,"TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9",Test point,"SMD test point, micro-miniature","SMD, 3.4 x 1.8 mm pad",Keystone Electronics,5015,Yes,TP1 VBAT_RAW / TP2 VBAT_PROTECTED / TP3 GND / TP4 +5V / TP5 +3V3_LOGIC / TP6 +5V_ACT / TP7 SAFE_OK / TP8 MOTOR_SAFE_EN / TP9 HEARTBEAT
+40,1,U1,5 V buck module,"DC-DC module, 4.5-14 V in, 0.591-5.5 V adjustable out, 6 A, positive on/off logic","SMD module, 12.2 x 12.2 x 7.2 mm",Murata,OKL-T/6-W12P-C,Yes,+5V for the Pi and the actuators
+41,2,"U2, U13",3.3 V LDO,"Linear regulator, 3.3 V, 500 mA",SOT-23-5,Texas Instruments,TLV75533PDBVR,Yes,"U2 +3V3_LOGIC, U13 +3V3_RF"
+42,1,U3,INA226,"I2C voltage, current and power monitor",VSSOP-10,Texas Instruments,INA226AIDGSR,Yes,Battery telemetry
+43,1,U4,TPS3700,Window comparator for under- and overvoltage,SOT-23-THIN-6 (DDC),Texas Instruments,TPS3700DDCR,Yes,Battery under- and overvoltage
+44,1,U5,TPS3808G33,3.3 V supply supervisor,SOT-23-6,Texas Instruments,TPS3808G33DBVR,Yes,Holds SAFE_OK low through power-up
+45,1,U6,TPS3430,Window watchdog timer,"VSON-10, 3 x 3 mm",Texas Instruments,TPS3430WDRCR,Yes,Pi heartbeat watchdog
+46,1,U7,SN74LVC1G74,D-type flip-flop,VSSOP-8,Texas Instruments,SN74LVC1G74DCUR,Yes,Fault latch
+47,1,U12,TPS259530,"eFuse, 2.7-18 V in, 5.7 V output clamp, current limit adjustable 0.5-4 A, latch-off","WSON-8, 2 x 2 mm",Texas Instruments,TPS259530DSGR,Yes,Actuator rail switch
+48,1,C29,Not fitted,0603 capacitor footprint,0603,-,-,No (DNP),U6 watchdog timing capacitor position (CWD pin); left open
+49,4,"H1, H2, H3, H4",M2.5 hole,"Plated mounting hole, part of the PCB",-,-,-,No part,On the Pi 58 x 49 mm pattern
+50,1,PCB,AHPR Power Board Rev 3,"Bare board, 65 x 56 mm, 4 layers, 1.6 mm FR-4",-,-,-,Yes,Fab from AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc; stackup JLC04161H-7628
