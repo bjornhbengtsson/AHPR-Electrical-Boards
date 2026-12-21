@@ -18,7 +18,7 @@ Altium Designer projects for the two AHPR Lotus electrical boards. Open the `.Pr
 
 The Raspberry Pi 3 A+ is the only controller. The power board sits on it as a HAT, takes the 2S LiPo, and feeds the sensor board (barometer, IMU, GPS over I2C), the pitch servo (PWM), the rangefinder (UART) and the two Dynamixel XL330 motors (TTL bus from the U2D2, with motor power from the board). The camera plugs straight into the Pi's CSI connector; its ribbon passes through a slot in the power board.
 
-Why the boards are the way they are: [mission, design constraints and requirements](MISSION_AND_REQUIREMENTS.md).
+[Mission, design constraints and requirements](MISSION_AND_REQUIREMENTS.md)
 
 ## Power Management and Controls Board (Rev 3)
 
