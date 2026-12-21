@@ -1,4 +1,4 @@
-# AHPR Lotus Power Management and Controls Board (Rev 3, 4 layers)
+# AHPR Lotus Power Management and Controls Board (Rev 3)
 
 Raspberry Pi 3 A+ HAT that handles battery input and protection, 5 V / 3.3 V regulation, actuator power, the Dynamixel bus and safety control for AHPR Lotus. Designed in Altium Designer 26.
 
