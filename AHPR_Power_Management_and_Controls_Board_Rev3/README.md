@@ -4,7 +4,7 @@ Raspberry Pi 3 A+ HAT that handles battery input and protection, 5 V / 3.3 V reg
 
 Rev 3 is the most up to date design of the Power Management and Controls Board. 
 
-All revision notes are found here: [Revision notes](#revision-notes). 
+All revision notes are found in [Revision notes](#revision-notes). 
 
 Rev 2 is kept in [`Archive/`](../Archive/AHPR_Power_Management_and_Controls_Board).
 
