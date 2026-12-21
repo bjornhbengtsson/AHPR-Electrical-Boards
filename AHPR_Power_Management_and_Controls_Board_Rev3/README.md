@@ -284,6 +284,18 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 
 **Undervoltage alert.** The U3 alert that the firmware sets moved from 6.4 V to 7.0 V (3.5 V per cell), so it still comes before the higher hardware cutoff.
 
-### Rev 2
+### Rev 2 (from Rev 1)
 
-The 2-layer board, published as the [Rev 2 (PDR) release](https://github.com/bjornhbengtsson/AHPR-Electrical-Boards/releases/tag/v2.0-pdr). Its files are in [`Archive/`](../Archive/AHPR_Power_Management_and_Controls_Board).
+Rev 2 is the first revision with a board layout: 2 layers, published as the [Rev 2 (PDR) release](https://github.com/bjornhbengtsson/AHPR-Electrical-Boards/releases/tag/v2.0-pdr). Its files are in [`Archive/`](../Archive/AHPR_Power_Management_and_Controls_Board). The changes below are taken from the [Rev 2 BOM and board definition](../Archive/AHPR_Power_Management_and_Controls_Board/AHPR%20Lotus%20Power%20Management%20PCB%20-%20Rev%202%20BOM%20%26%20Board%20Definition.pdf), dated 2026-11-07.
+
+- **Motors.** Rev 1 drove a NEMA 11 stepper (DRV8849) and a DC gearmotor (DRV8876 H-bridge) straight from the battery. Rev 2 replaced both drivers with two Dynamixel XL330-M288-T actuators on a half-duplex TTL bus, run from the Pi's USB port through a ROBOTIS U2D2.
+- **Actuator power.** The battery-level motor rail and its P-FET switch (Q2, Q3) were removed. The two actuators and the pitch servo share one switched 5 V rail, +5V_ACT, behind the TPS259530 eFuse (U12). The servo branch moved onto that rail, so it is switched with the actuators.
+- **Safety chain.** The fault latch, watchdog and supervisor are the same as Rev 1. Only what the latch controls changed: it drives the eFuse enable pin, where in Rev 1 it drove the motor-rail switch and each driver's sleep pin.
+- **Form factor.** Rev 2 became a Raspberry Pi HAT: 65 x 56 mm, plugged onto the 40-pin header, on the Pi's four mounting holes, with a slot for the camera ribbon.
+- **Sensors and I/O.** The encoder RS-422 receiver, the limit switches and the pull switch were dropped; the legs home against their end stop using the actuator's current reading. Connectors for the sensor board (J15) and the rangefinder (J17) were added, with a switched 3.3 V regulator (U13) for the rangefinder.
+- **Sheets.** Six sheets became five: the stepper driver and DC motor driver sheets were replaced by one actuator power and Dynamixel bus sheet. Sheet 01, battery input and protection, did not change.
+- **Designators.** Parts carried over kept their Rev 1 designators; new parts start at U12, R55, C38, D9, J12 and TP11. Removed: U8 to U11, Q2, Q3, D4, D6 to D8, J3 to J7, J9 to J11, C14 to C25, C31 to C37, R11 to R32, R37 to R39, R42 to R44, R46 to R51 and TP10.
+
+### Rev 1
+
+A schematic only, with no board layout, defined on 2026-10-29. Its driver schematics and definition document are in [`Archive/.../Rev1(drivers)/`](../Archive/AHPR_Power_Management_and_Controls_Board/Rev1%28drivers%29). There is no record of an earlier revision.
