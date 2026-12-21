@@ -71,7 +71,7 @@ Two things changed after every BOM line was checked against its datasheet.
 - Two lands 4.0 x 2.5 mm, 2.7 mm apart.
 - A 1.3 x 4.7 mm wing across each land for the supportive terminals.
 
-The change is on the board. The footprint file `Libraries/PcbLib/CAP_EEEFK1E221GV.PcbLib` still has the old pads, so do not update C1 from the library.
+The change is on the board and in the footprint file `Libraries/PcbLib/CAP_EEEFK1E221GV.PcbLib`.
 
 **Undervoltage cutoff.** Murata's voltage range graph for U1 needs about 6.5 V in for 5.14 V out. The buck used to run down to 5.94 V. R5 and R53 on U4 changed to move the cutoff above that:
 
@@ -105,7 +105,7 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 | `AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc` | Routed 4-layer board |
 | `AHPR_Power_Management_and_Controls_Board_Rev3.step` | 3D model |
 | `*.SchDoc` | Schematic. Same circuit as Rev 2 except R5 and R53; part-number fields corrected for Q1, R41 and R52 |
-| Sheet JPGs | Pictures of the Rev 2 sheets. They still show the old R5 and R53 values and thresholds |
+| Sheet JPGs | Pictures of the five schematic sheets |
 | [`BOM.md`](BOM.md) | Rev 3 bill of materials with part links |
 | [`BOM.csv`](BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
 | `AHPR Lotus Power Management PCB - Rev 2 BOM & Board Definition.pdf` | Rev 2 parts list with the design notes; its board definition pages describe the 2-layer board |
@@ -117,6 +117,6 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 - The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
 - The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
 - The U3 actuator undervoltage alert is set in firmware. The schematic note still says 6.4 V, which is now below the 6.74 V hardware cutoff, so it needs a new value.
-- The sheet JPGs and the STEP model were not regenerated after the C1 and R5/R53 changes. The STEP is unaffected: no part moved.
+- The STEP model was not regenerated after the C1 and R5/R53 changes. It is unaffected: no part moved.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.
