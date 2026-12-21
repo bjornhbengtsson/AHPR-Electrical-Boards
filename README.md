@@ -118,7 +118,7 @@ Full 3D model: [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power
 | [`Pi_Interface_and_IO.SchDoc`](AHPR_Power_Management_and_Controls_Board_Rev3/Pi_Interface_and_IO.SchDoc) | Schematic sheet 5 |
 | [`BOM.md`](AHPR_Power_Management_and_Controls_Board_Rev3/BOM.md) | Rev 3 bill of materials with part links |
 | [`BOM.csv`](AHPR_Power_Management_and_Controls_Board_Rev3/BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
-| [Connector and GPIO map (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Connector%20%26%20GPIO%20Map.pdf) | Connector pinouts and Pi GPIO assignments |
+| [Connector and GPIO map](AHPR_Power_Management_and_Controls_Board_Rev3/CONNECTORS_AND_GPIO.md) | Connector pinouts and Pi GPIO assignments |
 | [`Libraries/`](AHPR_Power_Management_and_Controls_Board_Rev3/Libraries) | Schematic symbols, footprints and 3D models |
 | [Board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) | Stackup, firmware requirements, checks, open items and revision notes |
 | [`Archive/`](Archive/AHPR_Power_Management_and_Controls_Board) | Rev 2, the superseded 2-layer version, kept for reference |
