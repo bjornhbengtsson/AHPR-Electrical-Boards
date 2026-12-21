@@ -42,7 +42,7 @@ The firmware that runs on the Pi is in [SunDevilRocketry/leviathan](https://gith
 
 ### Stackup
 
-JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, at no extra charge.
+JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, ENIG finish.
 
 | Layer | Use | Copper | Dielectric below |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ JLCPCB standard 4-layer build JLC04161H-7628, 1.6 mm, at no extra charge.
 | L3 | Solid ground | 0.5 oz (0.0152 mm) | 0.2104 mm 7628 prepreg |
 | L4 Bottom | Signals, ground pour, J2 | 1 oz (0.035 mm) | |
 
-Every top and bottom trace has a ground plane 0.21 mm away. Nothing is routed on the two inner layers: a trace there would cut a slot in the plane under the outer-layer traces, and no signal on this board needs it. Other changes from Rev 2: wider battery and actuator power necks, a second +5 V path to the Pi on the bottom layer, ground pins tied to both planes, 0.3 mm minimum hole, and 38 more ground vias. The full list is in the [board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md).
+Every top and bottom trace has a ground plane 0.21 mm away. Nothing is routed on the two inner layers: a trace there would cut a slot in the plane under the outer-layer traces, and no signal on this board needs it. Check [board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) for more details.
 
 ### 2D layout
 
@@ -120,7 +120,7 @@ Full 3D model: [`AHPR_Power_Management_and_Controls_Board_Rev3.step`](AHPR_Power
 | [`BOM.csv`](AHPR_Power_Management_and_Controls_Board_Rev3/BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
 | [Connector and GPIO map (PDF)](AHPR_Power_Management_and_Controls_Board_Rev3/AHPR%20Connector%20%26%20GPIO%20Map.pdf) | Connector pinouts and Pi GPIO assignments |
 | [`Libraries/`](AHPR_Power_Management_and_Controls_Board_Rev3/Libraries) | Schematic symbols, footprints and 3D models |
-| [Board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) | Stackup, changes from Rev 2, checks and open items |
+| [Board README](AHPR_Power_Management_and_Controls_Board_Rev3/README.md) | Stackup, firmware requirements, checks, open items and revision notes |
 | [`Archive/`](Archive/AHPR_Power_Management_and_Controls_Board) | Rev 2, the superseded 2-layer version, kept for reference |
 
 ## Sensor Board (Rev 2)
