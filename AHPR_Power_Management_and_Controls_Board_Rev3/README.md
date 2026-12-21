@@ -64,7 +64,7 @@ The board has 167 vias, 98 of them ground.
 
 ## Changes after the datasheet check
 
-Two things changed after every BOM line was checked against its datasheet.
+Four things changed after every BOM line was checked against its datasheet.
 
 **C1 footprint.** C1 is Panasonic's vibration-proof EEE-FK1E221GV. Its pads were 2.0 x 2.0 mm, 6.0 mm centre to centre, which matches neither of Panasonic's land patterns. They are now the vibration-proof size F pattern from the FK datasheet (ABA0000C1181, page 2):
 
@@ -83,6 +83,17 @@ The change is on the board and in the footprint file `Libraries/PcbLib/CAP_EEEFK
 | Buck turns back on above | 6.43 V | 7.18 V (3.59 V per cell) |
 
 The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (TI TPS3700 datasheet), R6 = 10 kΩ and R52 = 20 kΩ. Both resistors keep their 0603 footprints, so the layout did not change. The notes on schematic sheets 01 and 02 carry the new values.
+
+**Capacitor part numbers.** Murata is discontinuing three of the Rev 2 ceramic capacitors and no longer recommends a fourth. Each was replaced by a part with the same value, dielectric and case size and a higher voltage rating, so the layout did not change:
+
+| Designators | Was | Now |
+| --- | --- | --- |
+| C3, C27 to C30, C41, C42, C44 | `GRM188R71H104KA93D`, 100 nF 50 V | `GRM188R72A104KA35D`, 100 nF 100 V |
+| C4, C5 | `GRM188R71E104KA01D`, 100 nF 25 V | `GRM188R72A104KA35D`, 100 nF 100 V |
+| C11, C12, C38, C45, C46 | `GRM188R71A105KA61D`, 1 µF 10 V | `GRT188R71C105KE13D`, 1 µF 16 V |
+| C8, C9 | `GRM32ER71A226KE20L`, 22 µF 10 V | `GRM32ER71E226KE15L`, 22 µF 25 V (already on C6, C7) |
+
+**Q1.** Infineon `BSZ086P03NS3GATMA1` was out of stock at every authorised distributor checked on 2026-12-21, with a 52-week lead time at DigiKey. Q1 is now Vishay `SI7625DN-T1-GE3`: P-channel, -30 V, 7.0 mΩ max at -10 V, same pinout, in stock at DigiKey. The footprint did not change. It was drawn for the Infineon package, and the Vishay drawing (PowerPAK 1212-8) puts every lead and the drain pad on the existing pads, nominally and at the tolerance limits no worse than the Infineon part. The Vishay gate is rated ±20 V instead of ±25 V; D2 holds it at 12 V. Neither maker states the two packages are interchangeable, so the fit rests on the two drawings.
 
 ## Board summary
 
@@ -104,7 +115,7 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 | --- | --- |
 | `AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc` | Routed 4-layer board |
 | `AHPR_Power_Management_and_Controls_Board_Rev3.step` | 3D model |
-| `*.SchDoc` | Schematic. Same circuit as Rev 2 except R5 and R53; part-number fields corrected for Q1, R41 and R52 |
+| `*.SchDoc` | Schematic. Same circuit as Rev 2 except R5, R53 and the Q1 part; part numbers updated for R41, R52 and the ceramic capacitors above |
 | Sheet JPGs | Pictures of the five schematic sheets |
 | [`BOM.md`](BOM.md) | Rev 3 bill of materials with part links |
 | [`BOM.csv`](BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
@@ -116,7 +127,7 @@ The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (
 - 14 signal vias have no room for a ground via within 2 mm. They still have both ground planes around them.
 - The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
 - The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
-- The U3 actuator undervoltage alert is set in firmware. The schematic note still says 6.4 V, which is now below the 6.74 V hardware cutoff, so it needs a new value.
+- The U3 actuator undervoltage alert is 7.0 V (3.5 V per cell), which is 0.26 V above the 6.74 V hardware cutoff. It was 6.4 V. It is set in firmware, which is not in this repository, so the firmware still has to be given the new value.
 - The STEP model was not regenerated after the C1 and R5/R53 changes. It is unaffected: no part moved.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.
