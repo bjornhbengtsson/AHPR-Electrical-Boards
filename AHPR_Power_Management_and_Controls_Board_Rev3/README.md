@@ -62,6 +62,28 @@ What was changed instead:
 
 The board has 167 vias, 98 of them ground.
 
+## Changes after the datasheet check
+
+Two things changed after every BOM line was checked against its datasheet.
+
+**C1 footprint.** C1 is Panasonic's vibration-proof EEE-FK1E221GV. Its pads were 2.0 x 2.0 mm, 6.0 mm centre to centre, which matches neither of Panasonic's land patterns. They are now the vibration-proof size F pattern from the FK datasheet (ABA0000C1181, page 2):
+
+- Two lands 4.0 x 2.5 mm, 2.7 mm apart.
+- A 1.3 x 4.7 mm wing across each land for the supportive terminals.
+
+The change is on the board. The footprint file `Libraries/PcbLib/CAP_EEEFK1E221GV.PcbLib` still has the old pads, so do not update C1 from the library.
+
+**Undervoltage cutoff.** Murata's voltage range graph for U1 needs about 6.5 V in for 5.14 V out. The buck used to run down to 5.94 V. R5 and R53 on U4 changed to move the cutoff above that:
+
+| | Rev 2 and earlier Rev 3 | Now |
+| --- | --- | --- |
+| R5 | 150 kΩ | 169 kΩ (`RC0603FR-07169KL`) |
+| R53 | 2.2 MΩ | 3.3 MΩ (`RC0603FR-073M3L`) |
+| Buck turns off below | 5.94 V | 6.74 V (3.37 V per cell) |
+| Buck turns back on above | 6.43 V | 7.18 V (3.59 V per cell) |
+
+The thresholds are calculated from U4's 400 mV threshold and 5.5 mV hysteresis (TI TPS3700 datasheet), R6 = 10 kΩ and R52 = 20 kΩ. Both resistors keep their 0603 footprints, so the layout did not change. The notes on schematic sheets 01 and 02 carry the new values.
+
 ## Board summary
 
 - 65 x 56 mm, 3 mm corner radius, 4 layers, 1.6 mm
@@ -82,7 +104,8 @@ The board has 167 vias, 98 of them ground.
 | --- | --- |
 | `AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc` | Routed 4-layer board |
 | `AHPR_Power_Management_and_Controls_Board_Rev3.step` | 3D model |
-| `*.SchDoc`, sheet JPGs | Schematic, same as Rev 2 |
+| `*.SchDoc` | Schematic. Same circuit as Rev 2 except R5 and R53; part-number fields corrected for Q1, R41 and R52 |
+| Sheet JPGs | Pictures of the Rev 2 sheets. They still show the old R5 and R53 values and thresholds |
 | [`BOM.md`](BOM.md) | Rev 3 bill of materials with part links |
 | [`BOM.csv`](BOM.csv) | Rev 3 bill of materials as a spreadsheet for ordering |
 | `AHPR Lotus Power Management PCB - Rev 2 BOM & Board Definition.pdf` | Rev 2 parts list with the design notes; its board definition pages describe the 2-layer board |
@@ -93,5 +116,7 @@ The board has 167 vias, 98 of them ground.
 - 14 signal vias have no room for a ground via within 2 mm. They still have both ground planes around them.
 - The inner ground layers keep the antenna keep-out at the left edge and the camera slot. Nothing else is cut out of them.
 - The 33 mV figure for the Pi feed is an estimate from track lengths and widths, not a field solve.
+- The U3 actuator undervoltage alert is set in firmware. The schematic note still says 6.4 V, which is now below the 6.74 V hardware cutoff, so it needs a new value.
+- The sheet JPGs and the STEP model were not regenerated after the C1 and R5/R53 changes. The STEP is unaffected: no part moved.
 - No pick-and-place files (boards are hand-assembled).
 - Not ordered or built.

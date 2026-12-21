@@ -67,7 +67,7 @@ What the electrical system shall do.
 | R-2 | The power board shall supply 3.3 V and I2C to the sensor board | Pi 3.3 V rail (+3V3_PI) and the Pi I2C bus, through J15 |
 | R-3 | The power board shall power two XL330 actuators and one PWM servo from a switched, current-limited rail (about 3.6 A) | U12 eFuse, +5V_ACT |
 | R-4 | The system shall de-energize all actuators if the Pi stops responding | U6 window watchdog, U7 fault latch |
-| R-5 | The system shall disable actuators on battery overvoltage (about 8.8 V) or undervoltage (about 6.4 V), and shut the 5 V rail off before the pack is over-discharged | U4 comparator (overvoltage trips SAFE_OK; buck off below 5.94 V, back on above 6.43 V), U3 INA226 alert at 6.4 V |
+| R-5 | The system shall disable actuators on battery overvoltage (about 8.8 V) or undervoltage (about 6.4 V), and shut the 5 V rail off before the pack is over-discharged | U4 comparator (overvoltage trips SAFE_OK; buck off below 6.74 V, back on above 7.18 V), U3 INA226 alert at 6.4 V |
 | R-6 | The system shall report battery voltage, current and power to the Pi | U3 INA226 at 0x40 |
 | R-7 | The sensor board shall measure attitude rates, acceleration, pressure altitude and GNSS position over one I2C bus | BMI270 (0x68), BMP390 (0x76), SAM-M10Q (0x42) |
 | R-8 | The battery shall power the full mission (about 1.07 Ah: 3 h pad wait plus 15 min active) with margin | 2S 3000 mAh pack: 2.40 Ah usable at 80 % depth of discharge, about 55 % reserve at 25 °C, 49 % at 11 °C and 38 % at the −4 °C record low |

@@ -1,6 +1,6 @@
 # Power Management and Controls Board (Rev 3) – Bill of Materials
 
-Parts for one board, read from the five schematic sheets and [`AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc`](AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc) in Altium. The schematic and the board list the same 89 components. Rev 3 uses the same parts as Rev 2; only the bare board changed, from 2 to 4 layers. Every line was checked against the text on the schematic sheets and against the datasheet or product page from the manufacturer, or a distributor page where that would not load. Part numbers link to a Mouser search. A spreadsheet copy for ordering is in [`BOM.csv`](BOM.csv).
+Parts for one board, read from the five schematic sheets and [`AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc`](AHPR_Power_Management_and_Controls_Board_Rev3.PcbDoc) in Altium. The schematic and the board list the same 89 components. Rev 3 uses the same parts as Rev 2 except R5 and R53, which changed value to raise the undervoltage cutoff; the bare board changed from 2 to 4 layers. Every line was checked against the text on the schematic sheets and against the datasheet or product page from the manufacturer, or a distributor page where that would not load. Part numbers link to a Mouser search. A spreadsheet copy for ordering is in [`BOM.csv`](BOM.csv).
 
 **Per board:** 84 placed parts, 47 part numbers, plus C29 left unfitted. J2 sits on the bottom side; every other part is on the top side.
 
@@ -34,7 +34,7 @@ Parts for one board, read from the five schematic sheets and [`AHPR_Power_Manage
 | 24 | 1 | Q1 | P-channel MOSFET | P-channel MOSFET, -30 V, 8.6 mΩ max at VGS -10 V, VGS ±25 V | PG-TSDSON-8 | Infineon | [BSZ086P03NS3GATMA1](https://www.mouser.com/c/?q=BSZ086P03NS3GATMA1) |
 | 25 | 6 | R1, R6, R8, R35, R40, R57 | 10 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-0710KL](https://www.mouser.com/c/?q=RC0603FR-0710KL) |
 | 26 | 1 | R2 | 10 mΩ | Current-sense resistor, 1%, 1 W | 2512 | Vishay | [WSL2512R0100FEA](https://www.mouser.com/c/?q=WSL2512R0100FEA) |
-| 27 | 1 | R5 | 150 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-07150KL](https://www.mouser.com/c/?q=RC0603FR-07150KL) |
+| 27 | 1 | R5 | 169 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-07169KL](https://www.mouser.com/c/?q=RC0603FR-07169KL) |
 | 28 | 1 | R7 | 210 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-07210KL](https://www.mouser.com/c/?q=RC0603FR-07210KL) |
 | 29 | 1 | R9 | 1.30 kΩ | Thin-film resistor, 0.1%, 25 ppm/°C, 0.1 W | 0603 | Yageo | [RT0603BRD071K3L](https://www.mouser.com/c/?q=RT0603BRD071K3L) |
 | 30 | 1 | R10 | 2.2 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-072K2L](https://www.mouser.com/c/?q=RC0603FR-072K2L) |
@@ -43,7 +43,7 @@ Parts for one board, read from the five schematic sheets and [`AHPR_Power_Manage
 | 33 | 1 | R41 | 1.5 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-071K5L](https://www.mouser.com/c/?q=RC0603FR-071K5L) |
 | 34 | 1 | R45 | 100 Ω | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-07100RL](https://www.mouser.com/c/?q=RC0603FR-07100RL) |
 | 35 | 1 | R52 | 20 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-0720KL](https://www.mouser.com/c/?q=RC0603FR-0720KL) |
-| 36 | 1 | R53 | 2.2 MΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-072M2L](https://www.mouser.com/c/?q=RC0603FR-072M2L) |
+| 36 | 1 | R53 | 3.3 MΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-073M3L](https://www.mouser.com/c/?q=RC0603FR-073M3L) |
 | 37 | 1 | R55 | 562 Ω | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-07562RL](https://www.mouser.com/c/?q=RC0603FR-07562RL) |
 | 38 | 2 | R58, R59 | 1 kΩ | Thick-film resistor, 1%, 0.1 W | 0603 | Yageo | [RC0603FR-071KL](https://www.mouser.com/c/?q=RC0603FR-071KL) |
 | 39 | 9 | TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9 | Test point | SMD test point, micro-miniature | SMD, 3.4 x 1.8 mm pad | Keystone Electronics | [5015](https://www.mouser.com/c/?q=534-5015) |
@@ -84,15 +84,11 @@ Checked on the manufacturer and DigiKey pages on 2026-12-21.
 - **C8, C9** (GRM32ER71A226KE20L): Murata lists this part as not recommended for new designs; still stocked.
 - **C11, C12, C38, C45, C46** (GRM188R71A105KA61D): Murata lists this part as to be discontinued and DigiKey as obsolete. Any 0603 X7R 10% capacitor of the same value and voltage fits, for example Yageo CC0603KRX7R6BB105.
 
-## Footprint to check before ordering boards
-
-- **C1:** the footprint on the board has two 2.0 x 2.0 mm pads, 6.0 mm centre to centre. The Panasonic FK datasheet (ABA0000C1181, page 2) gives 4.0 mm long pads for size F: 2.7 mm apart with side wings for the vibration-proof part on this line, or 3.1 mm apart and 2.0 mm wide for the standard part (EEE-FK1E221GP or EEE-FK1E221P). On the present pads each lead rests on about 2 mm of its 3.4 mm length, the lead tip overhangs the pad by about 0.9 mm, and the supportive terminals have no copper to solder to.
-
 ## What each line is for
 
 | Designators | Use |
 | --- | --- |
-| C1 | Battery input bulk; its ESR damps hot-plug ringing |
+| C1 | Battery input bulk; its ESR damps hot-plug ringing. The board footprint is the Panasonic land pattern for this vibration-proof type |
 | C2 | Battery input decoupling |
 | C3, C27, C28, C30, C41, C42, C44 | Decoupling |
 | C4, C5 | U3 and U4 supply decoupling |
@@ -117,14 +113,14 @@ Checked on the manufacturer and DigiKey pages on 2026-12-21.
 | J15, J17 | J15 sensor board, J17 rangefinder |
 | R1, R6, R8, R35, R40, R57 | R1 Q1 gate pulldown / R6 and R8 divider lower legs / R35 SAFE_OK pull-up / R40 status series / R57 fault pull-up |
 | R2 | Battery current shunt for U3 |
-| R5 | Undervoltage divider |
+| R5 | Undervoltage divider; was 150 kΩ. With R53 it sets the buck to turn off at 6.74 V and on at 7.18 V |
 | R7 | Overvoltage divider |
 | R9 | U1 output trim |
 | R10 | D3 current limit |
 | R33, R34 | U6 window select |
 | R36, R54, R56, R62 | Pulldowns |
 | R45 | Servo PWM series resistor |
-| R53 | U4 hysteresis |
+| R53 | U4 hysteresis; was 2.2 MΩ |
 | R55 | U12 current limit set |
 | R58, R59 | Rangefinder UART series resistors |
 | TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9 | TP1 VBAT_RAW / TP2 VBAT_PROTECTED / TP3 GND / TP4 +5V / TP5 +3V3_LOGIC / TP6 +5V_ACT / TP7 SAFE_OK / TP8 MOTOR_SAFE_EN / TP9 HEARTBEAT |

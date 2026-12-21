@@ -1,5 +1,5 @@
 Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Number,Fitted,Notes
-1,1,C1,220 uF,"Aluminium electrolytic capacitor, 25 V, 20%, FK series, 5000 h, vibration-proof type, 0.16 Ohm at 100 kHz","SMD can, 8 x 10.5 mm",Panasonic,EEE-FK1E221GV,Yes,Battery input bulk; its ESR damps hot-plug ringing
+1,1,C1,220 uF,"Aluminium electrolytic capacitor, 25 V, 20%, FK series, 5000 h, vibration-proof type, 0.16 Ohm at 100 kHz","SMD can, 8 x 10.5 mm",Panasonic,EEE-FK1E221GV,Yes,Battery input bulk; its ESR damps hot-plug ringing. The board footprint is the Panasonic land pattern for this vibration-proof type
 2,1,C2,10 uF,"Ceramic capacitor, 25 V, X7R, 10%",1206,Murata,GRM31CR71E106KA12L,Yes,Battery input decoupling
 3,7,"C3, C27, C28, C30, C41, C42, C44",100 nF,"Ceramic capacitor, 50 V, X7R, 10%",0603,Murata,GRM188R71H104KA93D,Yes,"Decoupling. Murata lists this part as to be discontinued and DigiKey as obsolete. Any 0603 X7R 10% capacitor of the same value and voltage fits, for example Yageo CC0603KRX7R9BB104"
 4,2,"C4, C5",100 nF,"Ceramic capacitor, 25 V, X7R, 10%",0603,Murata,GRM188R71E104KA01D,Yes,U3 and U4 supply decoupling. Murata lists this part as to be discontinued and DigiKey as obsolete. Any 0603 X7R 10% capacitor of the same value and voltage fits
@@ -25,7 +25,7 @@ Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Nu
 24,1,Q1,P-channel MOSFET,"P-channel MOSFET, -30 V, 8.6 mOhm max at VGS -10 V, VGS +/-25 V",PG-TSDSON-8,Infineon,BSZ086P03NS3GATMA1,Yes,Reverse-polarity protection. BSZ086P03NS3GATMA1 is the orderable number for the schematic symbol BSZ086P03NS3 G and is now in its order-number field. BSZ086P03NS3EGATMA1 (named in the Rev 2 parts list) is the same part with gate ESD protection and also fits
 25,6,"R1, R6, R8, R35, R40, R57",10 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-0710KL,Yes,R1 Q1 gate pulldown / R6 and R8 divider lower legs / R35 SAFE_OK pull-up / R40 status series / R57 fault pull-up
 26,1,R2,10 mOhm,"Current-sense resistor, 1%, 1 W",2512,Vishay,WSL2512R0100FEA,Yes,Battery current shunt for U3
-27,1,R5,150 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07150KL,Yes,Undervoltage divider
+27,1,R5,169 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07169KL,Yes,Undervoltage divider; was 150 kOhm. With R53 it sets the buck to turn off at 6.74 V and on at 7.18 V
 28,1,R7,210 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07210KL,Yes,Overvoltage divider
 29,1,R9,1.30 kOhm,"Thin-film resistor, 0.1%, 25 ppm/deg C, 0.1 W",0603,Yageo,RT0603BRD071K3L,Yes,U1 output trim
 30,1,R10,2.2 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-072K2L,Yes,D3 current limit
@@ -34,7 +34,7 @@ Line,Qty,Designators,Value,Description,Package,Manufacturer,Manufacturer Part Nu
 33,1,R41,1.5 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-071K5L,Yes,"D5 current limit. The schematic description and the current calculation on the sheet say 1.5 kOhm, RC0603FR-071K5L; the part-number field in the schematic now says the same. The library symbol is still named RC0603FR-0715KL, which is a 15 kOhm number"
 34,1,R45,100 Ohm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07100RL,Yes,Servo PWM series resistor
 35,1,R52,20 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-0720KL,Yes,"U4 OUTA pull-up. The schematic described a generic 20 kOhm, 1%, 0.1 W, 0603 part; this matching Yageo number is now in its part-number field"
-36,1,R53,2.2 MOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-072M2L,Yes,U4 hysteresis
+36,1,R53,3.3 MOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-073M3L,Yes,U4 hysteresis; was 2.2 MOhm
 37,1,R55,562 Ohm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-07562RL,Yes,U12 current limit set
 38,2,"R58, R59",1 kOhm,"Thick-film resistor, 1%, 0.1 W",0603,Yageo,RC0603FR-071KL,Yes,Rangefinder UART series resistors
 39,9,"TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9",Test point,"SMD test point, micro-miniature","SMD, 3.4 x 1.8 mm pad",Keystone Electronics,5015,Yes,TP1 VBAT_RAW / TP2 VBAT_PROTECTED / TP3 GND / TP4 +5V / TP5 +3V3_LOGIC / TP6 +5V_ACT / TP7 SAFE_OK / TP8 MOTOR_SAFE_EN / TP9 HEARTBEAT
