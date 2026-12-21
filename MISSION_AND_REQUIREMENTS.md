@@ -54,7 +54,7 @@ What the electrical system shall do.
 | R-5 | The system shall disable actuators on battery overvoltage (about 8.8 V) or undervoltage (about 7.0 V), and shut the 5 V rail off before the pack is over-discharged | U4 comparator (overvoltage trips SAFE_OK; buck off below 6.74 V, back on above 7.18 V), U3 INA226 alert at 7.0 V |
 | R-6 | The system shall report battery voltage, current and power to the Pi | U3 INA226 at 0x40 |
 | R-7 | The sensor board shall measure attitude rates, acceleration, pressure altitude and GNSS position over one I2C bus | BMI270 (0x68), BMP390 (0x76), SAM-M10Q (0x42) |
-| R-8 | The battery shall power the full mission (about 1.07 Ah: 3 h pad wait plus 15 min active) with margin | 2S 3000 mAh pack: 2.40 Ah usable at 80 % depth of discharge, about 55 % reserve at 25 °C, 49 % at 11 °C and 38 % at the −4 °C record low |
+| R-8 | The battery shall power the full mission (about 1.07 Ah: 3 h pad wait plus 15 min active) with margin | 2S 3000 mAh pack: 2.40 Ah usable at 80 % depth of discharge, about 55 % reserve at 25 °C, 49 % at 11 °C and 38 % at the −4 °C record low. Worked out in the [Lotus payload power budget calculator](https://claude.ai/artifact/U78X7o9XM8UJ6nfnANC6oN) |
 | R-9 | Reverse polarity, short circuits and transients on the battery input shall not damage the boards | Q1 P-FET (reverse polarity), F1 5 A fuse, D1 TVS |
 | R-10 | The system shall detect launch and landing on its own | BMI270 accelerometer and BMP390 barometer on the sensor board |
 | R-11 | The system shall save a time-stamped image of the target with its range and GPS position | Pi camera (CSI), rangefinder on J17, SAM-M10Q GPS, Pi storage |
