@@ -13,7 +13,7 @@ Every connector on the Rev 3 power board and the sensor board, with its pinout a
 | J13 | JST B3B-EH-A | 3 | EH 2.5 mm, vertical, through hole | Leg (deployment) motor, XL330 ID 1 | Same as J12, or the XL330's cable |
 | J14 | JST B3B-EH-A | 3 | EH 2.5 mm, vertical, through hole | Sensor package motor, XL330 ID 2 | Same as J13 |
 | J15 | JST SM04B-GHS-TB | 4 | GH 1.25 mm, right angle, SMD | Sensor board J1 | GHR-04V-S housing with SSHL-002T-P0.2 crimps |
-| J17 | JST SM04B-GHS-TB | 4 | GH 1.25 mm, right angle, SMD | JRT PTFS-1200 rangefinder | GHR-04V-S housing with SSHL-002T-P0.2 crimps |
+| J17 | JST SM04B-GHS-TB | 4 | GH 1.25 mm, right angle, SMD | JRT PTGL-12X rangefinder, through the adapter cable below | GHR-04V-S housing with SSHL-002T-P0.2 crimps |
 
 The camera has no connector on this board. Its ribbon goes from the Pi's CSI connector through the slot in the board. The U2D2 plugs into the Pi's USB port, not into the board.
 
@@ -63,8 +63,23 @@ Sensor board J1 has the same pinout as power board J15: pin 1 `+3V3`, pin 2 GND,
 | Cable | Ends | Quantity |
 | --- | --- | --- |
 | Sensor link | GH 4-pin to GH 4-pin (J15 to sensor board J1), pin 1 to pin 1 | 1 |
-| Rangefinder | GH 4-pin (J17) to the JRT harness. Check the rangefinder's pinout before crimping | 1 |
+| Rangefinder adapter | GH 4-pin (J17) to the rangefinder's own 6-pin cable, wired as in the table below | 1 |
 | Dynamixel | EH 3-pin to EH 3-pin, straight: U2D2 to J12, J13 to the leg motor, J14 to the sensor package motor | 3 |
+
+### Rangefinder adapter cable
+
+The PTGL-12X has a 6-pin A1002WV-S-6P connector and ships with a cable for it. That connector does not fit J17, so the free end of the cable is crimped into a GH 4-pin housing:
+
+| Rangefinder pin | Signal | Goes to |
+| --- | --- | --- |
+| 1 | GND | J17 pin 2 (GND) |
+| 2 | VCC, 3.3 V to 5 V | J17 pin 1 (`+3V3_RF`) |
+| 3 | Not connected | Leave unconnected |
+| 4 | TXD | J17 pin 3 (`RF_TX`) |
+| 5 | RXD | J17 pin 4 (`RF_RX`) |
+| 6 | EN | Join to GND at J17 pin 2 |
+
+EN low is normal operation and EN high is the module's low-power mode. J17 has no enable signal, so EN is tied to ground in the cable; the board turns the rangefinder off by switching its supply with `RF_POWER_EN`. The UART is 3.3 V, 115200 baud by default.
 
 ## Notes
 
