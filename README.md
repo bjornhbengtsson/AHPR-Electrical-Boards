@@ -135,13 +135,15 @@ Carries the flight sensors on one I2C bus: a Bosch BMI270 IMU, a Bosch BMP390 ba
 
 ### 2D layout
 
-Top layer, with the component pads, signal and power routing and the top ground pour.
+The two copper layers, rendered from the Gerber files.
 
-![Sensor board 2D layout, top layer](images/sensor_board_2d_top.png)
+Layer 1, top: component pads, signal and power routing and the top ground pour.
 
-Bottom layer, showing the ground pour, tented ground vias and the bottom-side I2C and GPS supply routes.
+![Sensor board copper, layer 1 (top)](images/sensor_board_copper_L1_top.png)
 
-![Sensor board 2D layout, bottom layer](images/sensor_board_2d.png)
+Layer 2, bottom, seen through the board from the top side: ground pour and the bottom-side I2C and GPS supply routes.
+
+![Sensor board copper, layer 2 (bottom)](images/sensor_board_copper_L2_bottom.png)
 
 ### 3D model
 
