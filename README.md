@@ -55,7 +55,15 @@ Every top and bottom trace has a ground plane 0.21 mm away. Nothing is routed on
 
 ### 2D layout
 
-The four copper layers, rendered from the Gerber files.
+Top layer in Altium, with the component pads, power pours and signal routing.
+
+![Power board 2D layout, top layer](images/power_board_2d_top.png)
+
+Bottom layer in Altium, showing the ground pour, the ground vias and the bottom-side routes, including the second +5 V path to the Pi header.
+
+![Power board 2D layout, bottom layer](images/power_board_2d.png)
+
+The four copper layers on their own, rendered from the Gerber files.
 
 Layer 1, top: component pads, power pours and signal routing.
 
@@ -135,7 +143,15 @@ Carries the flight sensors on one I2C bus: a Bosch BMI270 IMU, a Bosch BMP390 ba
 
 ### 2D layout
 
-The two copper layers, rendered from the Gerber files.
+Top layer in Altium, with the component pads, signal and power routing and the top ground pour.
+
+![Sensor board 2D layout, top layer](images/sensor_board_2d_top.png)
+
+Bottom layer in Altium, showing the ground pour, tented ground vias and the bottom-side I2C and GPS supply routes.
+
+![Sensor board 2D layout, bottom layer](images/sensor_board_2d.png)
+
+The two copper layers on their own, rendered from the Gerber files.
 
 Layer 1, top: component pads, signal and power routing and the top ground pour.
 
